@@ -111,10 +111,7 @@ th,td{border-bottom:1px solid var(--line);padding:10px;text-align:right}
     <div class="form">
       <label class="field">البريد الإلكتروني<input id="email" type="email" placeholder="name@bosta.co" autocomplete="email"></label>
       <label class="field">المسمى الوظيفي / الدفعة<input id="role" type="text" value="Account Manager"></label>
-      <button class="btn primary" id="send" type="button">أرسل كود الدخول</button>
-      <label class="field">الكود اللي وصلك على الإيميل<input id="code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label>
-      <button class="btn" id="start" type="button">دخول الاختبار</button>
-      <div id="info" class="hidden" role="status"></div>
+      <button class="btn primary" id="start" type="button">دخول الاختبار</button>
       <div class="msg hidden" id="loginMsg"></div>
     </div>
   </section>
@@ -151,7 +148,7 @@ th,td{border-bottom:1px solid var(--line);padding:10px;text-align:right}
   <section id="admin" class="panel hidden" style="margin-top:20px">
     <h2>النتائج وإدارة الإعادة</h2>
     <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
-      <input id="pin" type="password" placeholder="رمز المشرف" style="max-width:260px">
+      <input id="pin" type="password" placeholder="الرقم السري للمشرف" autocomplete="current-password" style="max-width:260px">
       <button class="btn primary" id="load" type="button">عرض النتائج</button>
     </div>
     <div class="msg hidden" id="adminMsg"></div>
@@ -209,7 +206,7 @@ function flush() {
 
 function kick(message) {
   clearInterval(tick); clearTimeout(timer); forget(); S = null; dirty = false;
-  show("quiz", false); show("wait", false); show("timer", false); show("login"); say("loginMsg", message);
+  show("quiz", false); show("wait", false); show("timer", false); show("adminToggle"); $("adminToggle").textContent = "لوحة المشرف"; show("login"); say("loginMsg", message);
 }
 
 function open_(email, token, data) {
@@ -217,27 +214,18 @@ function open_(email, token, data) {
   try { st = JSON.parse(data.state || "{}"); } catch {}
   S = { email, token, i: st.i || 0, answers: st.answers || {}, flags: st.flags || {}, end: Date.now() + data.remaining };
   Q = data.questions; remember();
-  show("login", false); show("result", false); show("quiz"); show("timer");
+  show("login", false); show("admin", false); show("adminToggle", false); show("result", false); show("quiz"); show("timer");
   buildRoute(); render();
   clearInterval(tick); tick = setInterval(clock, 1000); clock();
 }
 
 const emailValue = () => $("email").value.trim().toLowerCase();
 
-async function sendCode() {
-  say("loginMsg"); say("info"); $("send").disabled = true;
-  try {
-    await post("/api/session", { action: "requestCode", email: emailValue() });
-    say("info", "بعتنالك الكود. راجع الإيميل و Spam."); $("code").focus();
-  } catch (e) { say("loginMsg", e.message); }
-  finally { $("send").disabled = false; }
-}
-
 async function start() {
   say("loginMsg"); $("start").disabled = true;
   try {
     const email = emailValue();
-    const data = await post("/api/session", { action: "verifyCode", email, code: $("code").value, role: $("role").value.trim() });
+    const data = await post("/api/session", { action: "login", email, role: $("role").value.trim() });
     open_(email, data.token, data);
   } catch (e) { say("loginMsg", e.message); }
   finally { $("start").disabled = false; }
@@ -368,10 +356,8 @@ $("rows").onclick = async (e) => {
     loadAdmin();
   } catch (err) { say("adminMsg", err.message); }
 };
-$("send").onclick = sendCode;
 $("start").onclick = start;
-$("email").onkeydown = (e) => { if (e.key === "Enter") sendCode(); };
-$("code").onkeydown = (e) => { if (e.key === "Enter") start(); };
+$("email").onkeydown = (e) => { if (e.key === "Enter") start(); };
 $("groups").onclick = (e) => { if (e.target.dataset.i) go(+e.target.dataset.i); };
 $("prev").onclick = () => go(S.i - 1);
 $("next").onclick = () => go(S.i + 1);
@@ -380,7 +366,14 @@ $("submit").onclick = askSubmit;
 $("yes").onclick = submit;
 $("no").onclick = () => show("confirm", false);
 $("load").onclick = loadAdmin;
-$("adminToggle").onclick = () => $("admin").classList.toggle("hidden");
+$("adminToggle").onclick = () => {
+  if (S) return; // ممنوع أثناء الاختبار
+  const opening = $("admin").classList.contains("hidden");
+  show("admin", opening); show("login", !opening); show("result", false);
+  $("adminToggle").textContent = opening ? "رجوع للاختبار" : "لوحة المشرف";
+  if (opening) $("pin").focus();
+};
+$("pin").onkeydown = (e) => { if (e.key === "Enter") loadAdmin(); };
 document.addEventListener("keydown", (e) => {
   if ($("quiz").classList.contains("hidden") || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
   const b = $("qBody").querySelectorAll(".opt")[Number(e.key) - 1];
