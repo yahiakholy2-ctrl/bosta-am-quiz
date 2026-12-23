@@ -9,13 +9,13 @@ const questions = () => [
 
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
-  const { action, email, code, role, token, state } = req.body || {};
-  if (!["requestCode", "verifyCode", "resume", "save"].includes(action)) {
+  const { action, email, role, token, state } = req.body || {};
+  if (!["login", "resume", "save"].includes(action)) {
     return res.status(400).json({ error: "طلب غير معروف." });
   }
   try {
-    const data = await sheet(action, { email, code, role, token, state });
-    if (action === "verifyCode" || action === "resume") data.questions = questions();
+    const data = await sheet(action, { email, role, token, state });
+    if (action === "login" || action === "resume") data.questions = questions();
     return res.status(200).json(data);
   } catch (err) {
     return fail(res, err);
