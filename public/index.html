@@ -27,7 +27,7 @@
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     header {
@@ -40,6 +40,9 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 40;
     }
 
     .brand {
@@ -101,9 +104,9 @@
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .container {
-      max-width: 920px;
-      margin: 28px auto;
-      padding: 0 16px 48px;
+      max-width: 940px;
+      margin: 26px auto;
+      padding: 0 16px 56px;
       display: grid;
       gap: 20px;
     }
@@ -114,6 +117,14 @@
       border-radius: 16px;
       padding: 24px;
       box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
+    }
+
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 19px;
+      color: var(--red-dark);
+      border-bottom: 2px solid var(--soft);
+      padding-bottom: 8px;
     }
 
     .hidden { display: none !important; }
@@ -131,7 +142,7 @@
       font-size: 14px;
     }
 
-    input, select, textarea {
+    input, textarea {
       width: 100%;
       padding: 11px 13px;
       border: 1px solid #d1d5db;
@@ -141,7 +152,14 @@
       background: #fff;
     }
 
-    textarea { min-height: 110px; resize: vertical; }
+    textarea { min-height: 105px; resize: vertical; }
+
+    .q-item {
+      padding: 16px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .q-item:last-child { border-bottom: none; }
 
     .q-meta {
       display: flex;
@@ -154,24 +172,25 @@
     }
 
     .q-title {
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 700;
-      margin: 0 0 14px;
+      margin: 0 0 12px;
     }
 
-    .options { display: grid; gap: 10px; }
+    .options { display: grid; gap: 8px; }
 
     .option {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 12px 14px;
+      padding: 10px 14px;
       border: 1px solid var(--border);
       border-radius: 12px;
       cursor: pointer;
       background: #fafafa;
     }
 
+    .option:hover { background: var(--soft); border-color: #fecdd3; }
     .option input { width: auto; margin: 0; }
 
     .nav-row {
@@ -212,20 +231,28 @@
     .box .num { font-size: 24px; font-weight: 800; color: var(--red-dark); }
     .box .lbl { font-size: 13px; color: var(--muted); }
 
-    .feedback-item {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-top: 10px;
-      background: #fafafa;
+    .fb {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
     }
 
-    .lock-banner {
-      text-align: center;
-      padding: 20px 10px;
+    .fb-ok { background: var(--ok-bg); color: var(--ok); }
+    .fb-bad { background: var(--bad-bg); color: var(--bad); }
+
+    .model {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      font-size: 13px;
     }
 
-    .lock-banner h2 { color: var(--red-dark); margin: 0 0 8px; }
+    .lock-banner { text-align: center; padding: 20px 10px; }
+    .lock-banner h2 { color: var(--red-dark); border: none; margin: 0 0 8px; }
 
     table {
       width: 100%;
@@ -261,14 +288,14 @@
       <span>أكاديمية بوسطة</span>
     </div>
     <div class="topbar-meta">
-      <span class="pill" id="progressPill">المحلول: 0 / 0</span>
+      <span class="pill" id="progressPill">المحلول: 0 / 36</span>
       <span class="pill" id="timerPill">الوقت: 45:00</span>
       <button class="btn btn-light btn-sm" id="toggleAdminBtn" type="button">لوحة المشرف</button>
     </div>
   </header>
 
   <main class="container">
-    <!-- شاشة القفل (تظهر فقط عند إعادة الدخول بإيميل مقفول، وليس في نفس جلسة التسليم) -->
+    <!-- شاشة القفل (تظهر فقط عند إعادة الدخول بإيميل مقفول) -->
     <section class="card hidden" id="lockedCard">
       <div class="lock-banner">
         <h2>تم تسجيل دخولك للاختبار مسبقاً</h2>
@@ -281,7 +308,7 @@
     <section class="card" id="loginCard">
       <h1 style="margin-top:0;">اختبار تقييم مديري الحسابات (Account Managers)</h1>
       <p style="color:var(--muted);">
-        أدخل بريدك الإلكتروني والمسمى الوظيفي لبدء الاختبار. درجة النجاح <strong>60 من 100</strong>، وستظهر نتيجتك وتفاصيل التصحيح فوراً بعد التسليم.
+        أدخل بريدك الإلكتروني والمسمى الوظيفي لبدء الاختبار (36 سؤالاً من 100 درجة، حد النجاح <strong>60</strong>). ستظهر نتيجتك وتفاصيل التصحيح فوراً بعد التسليم.
       </p>
       <div class="grid-2">
         <div>
@@ -289,7 +316,7 @@
           <input id="emailInput" type="email" placeholder="name@bosta.co" required />
         </div>
         <div>
-          <label for="roleInput">المسمى الوظيفي</label>
+          <label for="roleInput">المسمى الوظيفي / الدفعة</label>
           <input id="roleInput" type="text" value="Account Manager" />
         </div>
       </div>
@@ -299,17 +326,17 @@
       <div class="err hidden" id="loginError"></div>
     </section>
 
-    <!-- شاشة الأسئلة -->
+    <!-- شاشة الأسئلة (تنقل سؤال بسؤال مع الحفاظ على جميع الأقسام الـ 4) -->
     <section class="card hidden" id="quizCard">
       <div class="q-meta">
-        <span id="qCounter">السؤال 1 من 1</span>
-        <span id="qPts">10 درجات</span>
+        <span id="qCounter">السؤال 1 من 36</span>
+        <span id="qPts">درجتان</span>
       </div>
-      <h2 class="q-title" id="qText"></h2>
+      <h2 class="q-title" id="qText" style="border:none;color:var(--ink);padding:0;"></h2>
       <div id="qBody"></div>
       <div class="nav-row">
         <button class="btn btn-secondary" id="prevBtn" type="button">السابق</button>
-        <div style="display:flex; gap:10px;">
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <button class="btn btn-secondary" id="nextBtn" type="button">التالي</button>
           <button class="btn btn-primary" id="submitBtn" type="button">تسليم الاختبار</button>
         </div>
@@ -320,19 +347,22 @@
     <!-- شاشة النتيجة الفورية للمتدرب -->
     <section class="card hidden" id="resultCard">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-        <h2 style="margin:0;">نتيجة الاختبار الفورية</h2>
+        <h2 style="margin:0;border:none;">نتيجة الاختبار الفورية</h2>
         <span class="badge" id="resultBadge">---</span>
       </div>
       <p id="resultMeta" style="color:var(--muted); margin:6px 0 0;"></p>
 
       <div class="summary-boxes">
-        <div class="box"><div class="num" id="mcqOut">0</div><div class="lbl">اختيار من متعدد</div></div>
-        <div class="box"><div class="num" id="tfOut">0</div><div class="lbl">صح وخطأ</div></div>
-        <div class="box"><div class="num" id="openOut">0</div><div class="lbl">الأسئلة المقالية</div></div>
+        <div class="box"><div class="num" id="mcqOut">0 / 40</div><div class="lbl">اختيار من متعدد</div></div>
+        <div class="box"><div class="num" id="tfOut">0 / 20</div><div class="lbl">صح وخطأ</div></div>
+        <div class="box"><div class="num" id="openOut">0 / 40</div><div class="lbl">مقالي وحالات عملية</div></div>
         <div class="box"><div class="num" id="totalOut">0 / 100</div><div class="lbl">الإجمالي</div></div>
       </div>
 
-      <div id="openFeedbackList"></div>
+      <div style="margin-bottom:12px;">
+        <button class="btn btn-secondary btn-sm" id="toggleModelsBtn" type="button">إظهار / إخفاء الإجابات النموذجية</button>
+      </div>
+      <div id="feedbackList"></div>
     </section>
 
     <!-- لوحة المشرف -->
@@ -365,40 +395,60 @@
     const PASS_SCORE = 60;
     const TOTAL_SECONDS = 45 * 60;
 
-    // عدّل الأسئلة حسب منهجك مع الحفاظ على مجموع الدرجات = 100
+    const MCQ = [
+      { id:1, q:"الفرق الأساسي بين الأكونت مانجر والسيلز هو:", opts:["السيلز يتابع المرتجعات","السيلز يركز على الجذب قبل التعاقد والأكونت مانجر على الاحتفاظ والتنمية بعد التعاقد","السيلز يغلق التذاكر","لا يوجد فرق"], ans:1, pts:2 },
+      { id:2, q:"أسلوب الأكونت مانجر مقارنة بالدعم هو:", opts:["رد فعل فقط","شراكة ومبادرة مستمرة","تواصل مع المندوبين فقط","إدارة المخازن"], ans:1, pts:2 },
+      { id:3, q:"القاعدة الذهبية في Hub وAssigned Hub:", opts:["دائماً نفس الفرع","ليس شرطاً تطابقهما ويجب مراجعة العنوان بدقة","تغيير الفرع تلقائياً","تجاهل العنوان"], ans:1, pts:2 },
+      { id:4, q:"عند فحص Order History / Scans الأصح هو:", opts:["قراءة آخر Scan فقط","مراجعة الخريطة الزمنية الكاملة","سؤال المندوب شفهياً فقط","إغلاق التذكرة فوراً"], ans:1, pts:2 },
+      { id:5, q:"عند رفض العميل (Customer Refusal) نبدأ بـ:", opts:["تصديق الإدخال فوراً","مراجعة بيانات التحقق وقنوات التواصل","طلب تعويض فوراً","إلغاء الأوردر"], ans:1, pts:2 },
+      { id:6, q:"في Call Logs الأهم للرد على ادعاء عدم التواصل:", opts:["عدد الرنات فقط","مدة المكالمة وحالتها للتأكد من تواصل فعلي","اسم الفرع","تاريخ الإنشاء"], ans:1, pts:2 },
+      { id:7, q:"الفرق بين Item Value وCOD:", opts:["لا فرق","Item Value قيمة المنتج للتأمين وCOD مبلغ التحصيل عند الاستلام","COD سعر الشحن","Item Value ضريبة"], ans:1, pts:2 },
+      { id:8, q:"النقل بين مراكز الفرز وفروع المحافظات هو:", opts:["First Mile","Middle Mile","Last Mile","Merchant"], ans:1, pts:2 },
+      { id:9, q:"تنبيه Dropped DSR في Smileys يُعد:", opts:["حكماً نهائياً","نقطة بداية للتحليل ومراجعة العينة","إيقافاً تلقائياً","فاتورة"], ans:1, pts:2 },
+      { id:10, q:"الفرق بين First response due وE2E SLA Date:", opts:["متطابقان","الأول أقصى موعد لأول رد والثاني موعد التسليم الملتزم به","كلاهما للمرتجع","يحدده التاجر"], ans:1, pts:2 },
+      { id:11, q:"في «شحنة خرجت بدون محاولة» نبدأ في Bosta Admin بـ:", opts:["مراجعة الحالة والمحاولات في البحث / OFD","تعديل السعر","إغلاق التذكرة","جرد شهري"], ans:0, pts:2 },
+      { id:12, q:"تسعير EGY-2A للتسليم من الباب للباب في القاهرة والجيزة (قبل الضريبة):", opts:["71 جنيه","82 جنيه","89 جنيه","95 جنيه"], ans:1, pts:2 },
+      { id:13, q:"رسوم COD الإضافية تطبق على المبالغ التي تتجاوز:", opts:["1,000 جنيه","2,000 جنيه","5,000 جنيه","30,000 جنيه"], ans:1, pts:2 },
+      { id:14, q:"تكلفة Allow-to-open في جميع المناطق:", opts:["5 جنيه","7 جنيه","13 جنيه","20 جنيه"], ans:1, pts:2 },
+      { id:15, q:"الحد الأقصى للتحصيل (COD) للشحنة الواحدة:", opts:["15,000","25,000","30,000","50,000"], ans:2, pts:2 },
+      { id:16, q:"بدون تأمين، أقصى تعويض عن الفقد أو التلف:", opts:["5,000","7,000","15,000","25,000"], ans:1, pts:2 },
+      { id:17, q:"من الشهر الثاني، لو DSR ≤ 65% تعدّل المحاولات إلى:", opts:["1","2","3","4"], ans:1, pts:2 },
+      { id:18, q:"طلبات الفولفيلمنت المسجلة قبل 5:00 مساءً:", opts:["تُشحن في نفس اليوم","بعد 48 ساعة","تُرحّل للجرد","تُرفض"], ans:0, pts:2 },
+      { id:19, q:"أكبر فخ يضيع وقت الأكونت مانجر:", opts:["التوثيق","الغرق في مشكلة واحدة وتجاهل باقي المحفظة","المراجعة الصباحية","المبادرة"], ans:1, pts:2 },
+      { id:20, q:"التوازن الصحيح في عقلية الأكونت مانجر:", opts:["محامي للعميل ضد الشركة","موظف أعذار","شفافية وبديل عملي دون تحيز أعمى أو أعذار","تجاهل الشكاوى"], ans:2, pts:2 }
+    ];
+
+    const TF = [
+      { id:1, q:"أسعار EGY-2A تشمل 14% ضريبة القيمة المضافة.", ans:false, pts:2 },
+      { id:2, q:"مقارنة الفترات في Smileys تتطلب تساوي وتغطية الأيام الفعلية.", ans:true, pts:2 },
+      { id:3, q:"تحذير Low DSR يعني تلقائياً خطأ العميل في الأوردر الحالي.", ans:false, pts:2 },
+      { id:4, q:"في المرتجع لا نحتاج مراجعة Proof of Return إذا ظهرت آخر Scan.", ans:false, pts:2 },
+      { id:5, q:"تأكيد نطاق العرض في Freshdesk ضروري قبل نفي وجود تذكرة.", ans:true, pts:2 },
+      { id:6, q:"أكثر من فلاير يتطلب White Bag ويُحتسب كشحنة منفصلة.", ans:true, pts:2 },
+      { id:7, q:"الجرد الشامل Wall-to-Wall يتم أسبوعياً.", ans:false, pts:2 },
+      { id:8, q:"الحسابات الصغيرة لا تحتاج متابعة استباقية أو اقتراحات نمو.", ans:false, pts:2 },
+      { id:9, q:"توثيق الاتفاقات يمنع فخ الوعود العائمة.", ans:true, pts:2 },
+      { id:10, q:"قول «هسأل وأرجعلك» يضعف الاحترام المهني.", ans:false, pts:2 }
+    ];
+
+    const OPEN = [
+      { kind:"essay", id:1, pts:5, q:"اشرح أدوار الأكونت مانجر الأربعة وفرقها عن السيلز والدعم.", model:"بناء العلاقات، صوت العميل، مستشار نمو، وتنسيق التوقعات؛ يختلف عن السيلز (الجذب قبل التعاقد) والدعم (رد الفعل وإغلاق البلاغ)." },
+      { kind:"essay", id:2, pts:5, q:"وضح ربط Smileys وFreshdesk وBosta Admin عند تراجع حجم الشحنات المستلمة.", model:"مقارنة Created vs Picked up وDelivery State مع Pickup Requests في Smileys ثم مراجعة تذاكر الاستلام في Freshdesk وجدولة الاستلامات." },
+      { kind:"essay", id:3, pts:5, q:"اذكر 3 ركائز لنجاح الأكونت مانجر مع مثال عملي.", model:"العلاقات، إدارة الوقت، وإتقان البورتفوليو؛ مثال: روتين صباحي لـ Smileys ثم وقت محدد لـ Freshdesk لتجنب الغرق في مشكلة واحدة." },
+      { kind:"essay", id:4, pts:5, q:"متى وكيف تستخدم الزيارات الميدانية وفرص النمو (Underserved zones / VAS)؟", model:"الزيارات لتعزيز الثقة وفهم المخازن، وفرص النمو لتوسيع المناطق ضعيفة التمثيل واقتراح خدمات مثل Allow-to-open وFulfillment." },
+      { kind:"case", id:1, pts:10, q:"حالة 1: تاجر غاضب من رفض شحنة وتأخر تحصيل. اكتب خطواتك (احتواء، فحص الأنظمة، رد شفاف).", model:"احتواء بدون مقاطعة، فحص Scans وValidation وCall Logs وFreshdesk، ثم تحديث صادق بدون وعود عائمة." },
+      { kind:"case", id:2, pts:10, q:"حالة 2: محفظة مزدحمة وتاجر صغير يكثر الاتصال. كيف تقسّم وقتك وتقترح عليه نمواً؟", model:"ترتيب الأولويات بجدول واضح، تفهم قلق التاجر الصغير، متابعة موثقة، واقتراح خطوة نمو مناسبة." }
+    ];
+
     const QUESTIONS = [
-      {
-        id: "mcq1", type: "mcq", pts: 15,
-        question: "ما أول خطوة احترافية عند تأخر شحنة VIP لتاجر رئيسي؟",
-        options: ["تجاهل الرسالة حتى التحديث القادم", "التحقق من حالة التشغيل وإبلاغ التاجر بخطة ووقت بديل واضح", "إلغاء الشحنة تلقائياً"],
-        answer: 1
-      },
-      {
-        id: "mcq2", type: "mcq", pts: 15,
-        question: "أي مؤشر يعكس صحة العلاقة مع العميل على المدى الطويل؟",
-        options: ["عدد المكالمات اليومية فقط", "معدل التسليم في الموعد (SLA) ونسبة الاحتفاظ", "حجم الصندوق الخارجي"],
-        answer: 1
-      },
-      {
-        id: "tf1", type: "tf", pts: 15,
-        question: "من الأفضل إخفاء سبب فشل التسليم عن التاجر لتجنب القلق.",
-        answer: false
-      },
-      {
-        id: "tf2", type: "tf", pts: 15,
-        question: "توثيق وعود التصعيد مع العمليات يحمي الحساب ويُسرّع الحل.",
-        answer: true
-      },
-      {
-        id: "open1", type: "open", pts: 20,
-        question: "حالة دراسية: اشتكى تاجر من ارتفاع مرتجعات COD في محافظة معينة. كيف تحلل المشكلة وتعرض خطة علاج؟",
-        modelAnswer: "مراجعة بيانات المرتجعات وسبب الرفض، التنسيق مع العمليات والتحصيل، مراجعة جودة التغليف ووصف المنتج، ومتابعة أسبوعية."
-      },
-      {
-        id: "open2", type: "open", pts: 20,
-        question: "كيف تتعامل مع طلب خصم كبير من عميل متعثر في السداد؟",
-        modelAnswer: "ربط أي تسوية بجدولة المستحقات والسياسة المالية المعتمدة، وحماية هامش الربح دون وعود شفوية غير موثقة."
-      }
+      ...MCQ.map((item) => ({ ...item, key: `m_${item.id}`, type: "mcq", section: "اختيار من متعدد" })),
+      ...TF.map((item) => ({ ...item, key: `t_${item.id}`, type: "tf", section: "صح أو خطأ" })),
+      ...OPEN.map((item) => ({
+        ...item,
+        key: `o_${item.kind}_${item.id}`,
+        type: "open",
+        section: item.kind === "essay" ? "أسئلة مقالية" : "حالات عملية"
+      }))
     ];
 
     const state = {
@@ -415,9 +465,9 @@
 
     function computePassed(total, sheetPassed) {
       const numTotal = Number(total) || 0;
-      const sheetFlag = sheetPassed === true || sheetPassed === "Yes" || sheetPassed === "نعم";
-      // لا نعتبر المتقدم ناجحاً أبداً إذا قل المجموع عن درجة النجاح
-      return numTotal >= PASS_SCORE && (sheetPassed === undefined ? true : sheetFlag);
+      if (numTotal < PASS_SCORE) return false;
+      if (sheetPassed === undefined || sheetPassed === null || sheetPassed === "") return true;
+      return sheetPassed === true || sheetPassed === "Yes" || sheetPassed === "نعم";
     }
 
     function formatTime(sec) {
@@ -428,7 +478,7 @@
 
     function updateProgressPill() {
       const answered = QUESTIONS.filter((q) => {
-        const v = state.answers[q.id];
+        const v = state.answers[q.key];
         if (q.type === "open") return typeof v === "string" && v.trim().length > 0;
         return v !== undefined && v !== null;
       }).length;
@@ -437,9 +487,9 @@
 
     function renderQuestion() {
       const q = QUESTIONS[state.index];
-      $("qCounter").textContent = `السؤال ${state.index + 1} من ${QUESTIONS.length}`;
-      $("qPts").textContent = `${q.pts} درجات`;
-      $("qText").textContent = q.question;
+      $("qCounter").textContent = `${q.section} — السؤال ${state.index + 1} من ${QUESTIONS.length}`;
+      $("qPts").textContent = `${q.pts} ${q.pts === 2 ? "درجتان" : "درجات"}`;
+      $("qText").textContent = `${q.id}. ${q.q}`;
 
       const body = $("qBody");
       body.innerHTML = "";
@@ -447,15 +497,15 @@
       if (q.type === "mcq") {
         const wrap = document.createElement("div");
         wrap.className = "options";
-        q.options.forEach((opt, i) => {
+        q.opts.forEach((opt, i) => {
           const lbl = document.createElement("label");
           lbl.className = "option";
           const inp = document.createElement("input");
           inp.type = "radio";
-          inp.name = q.id;
-          inp.checked = state.answers[q.id] === i;
+          inp.name = q.key;
+          inp.checked = state.answers[q.key] === i;
           inp.addEventListener("change", () => {
-            state.answers[q.id] = i;
+            state.answers[q.key] = i;
             updateProgressPill();
           });
           lbl.append(inp, document.createTextNode(opt));
@@ -473,10 +523,10 @@
           lbl.className = "option";
           const inp = document.createElement("input");
           inp.type = "radio";
-          inp.name = q.id;
-          inp.checked = state.answers[q.id] === item.val;
+          inp.name = q.key;
+          inp.checked = state.answers[q.key] === item.val;
           inp.addEventListener("change", () => {
-            state.answers[q.id] = item.val;
+            state.answers[q.key] = item.val;
             updateProgressPill();
           });
           lbl.append(inp, document.createTextNode(item.label));
@@ -486,9 +536,9 @@
       } else {
         const ta = document.createElement("textarea");
         ta.placeholder = "اكتب إجابتك العملية هنا...";
-        ta.value = state.answers[q.id] || "";
+        ta.value = state.answers[q.key] || "";
         ta.addEventListener("input", () => {
-          state.answers[q.id] = ta.value;
+          state.answers[q.key] = ta.value;
           updateProgressPill();
         });
         body.appendChild(ta);
@@ -553,26 +603,28 @@
       }
     }
 
-    async function gradeOpenQuestion(q, traineeAnswer) {
+    async function gradeWithGroq(item, answer) {
       try {
         const res = await fetch("/api/grade", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            question: q.question,
-            modelAnswer: q.modelAnswer,
-            traineeAnswer,
-            maxPts: q.pts
+            question: item.q,
+            modelAnswer: item.model,
+            traineeAnswer: answer,
+            maxPts: item.pts
           })
         });
-        if (!res.ok) return { score: 0, comment: "تعذر التصحيح التلقائي لهذا السؤال." };
+        if (!res.ok) throw new Error();
         const data = await res.json();
         return {
-          score: Math.max(0, Math.min(q.pts, Number(data.score) || 0)),
+          score: Math.max(0, Math.min(item.pts, Number(data.score) || 0)),
           comment: data.comment || "تم التقييم."
         };
       } catch {
-        return { score: 0, comment: "تعذر الاتصال بخدمة التصحيح." };
+        const trimmed = (answer || "").trim();
+        const score = trimmed.length > 40 ? Math.round(item.pts * 0.7) : (trimmed ? Math.round(item.pts * 0.4) : 0);
+        return { score, comment: "تقييم احتياطي محلي (تأكد من إعداد GROQ_API_KEY على Vercel للتقييم المباشر)." };
       }
     }
 
@@ -588,30 +640,50 @@
       let mcqScore = 0;
       let tfScore = 0;
       let openScore = 0;
-      const openFeedback = [];
+      const feedbackItems = [];
 
-      for (const q of QUESTIONS) {
-        if (q.type === "mcq" && state.answers[q.id] === q.answer) {
-          mcqScore += q.pts;
-        } else if (q.type === "tf" && state.answers[q.id] === q.answer) {
-          tfScore += q.pts;
-        } else if (q.type === "open") {
-          const ans = (state.answers[q.id] || "").trim();
-          const graded = await gradeOpenQuestion(q, ans);
-          openScore += graded.score;
-          openFeedback.push({
-            question: q.question,
-            score: graded.score,
-            maxPts: q.pts,
-            comment: graded.comment
-          });
-        }
+      for (const item of MCQ) {
+        const chosen = state.answers[item.key];
+        const ok = chosen === item.ans;
+        if (ok) mcqScore += item.pts;
+        feedbackItems.push({
+          section: "اختيار من متعدد",
+          title: `${item.id}. ${item.q}`,
+          ok,
+          text: ok ? `صحيح ✓ (${item.pts}/${item.pts})` : `غير صحيح — الصحيح: ${item.opts[item.ans]} (0/${item.pts})`,
+          model: ""
+        });
+      }
+
+      for (const item of TF) {
+        const chosen = state.answers[item.key];
+        const ok = chosen === item.ans;
+        if (ok) tfScore += item.pts;
+        feedbackItems.push({
+          section: "صح أو خطأ",
+          title: `${item.id}. ${item.q}`,
+          ok,
+          text: ok ? `صحيح ✓ (${item.pts}/${item.pts})` : `غير صحيح — الإجابة: ${item.ans ? "صح" : "خطأ"} (0/${item.pts})`,
+          model: ""
+        });
+      }
+
+      for (const item of OPEN) {
+        const ans = (state.answers[item.key] || "").trim();
+        const r = await gradeWithGroq(item, ans);
+        openScore += r.score;
+        feedbackItems.push({
+          section: item.kind === "essay" ? "مقالي" : "حالة عملية",
+          title: `${item.id}. ${item.q}`,
+          ok: r.score >= item.pts * 0.6,
+          text: `الدرجة: ${r.score} / ${item.pts} — ${r.comment}`,
+          model: item.model
+        });
       }
 
       const total = mcqScore + tfScore + openScore;
       const passed = total >= PASS_SCORE;
 
-      // حفظ النتيجة وقفل البريد في الشيت
       try {
         await fetch("/api/results", {
           method: "POST",
@@ -631,7 +703,6 @@
         $("quizError").classList.remove("hidden");
       }
 
-      // عرض النتيجة الفورية للمتدرب قبل أي شاشة قفل
       $("quizCard").classList.add("hidden");
       $("resultCard").classList.remove("hidden");
 
@@ -639,17 +710,16 @@
       $("resultBadge").className = `badge ${passed ? "badge-ok" : "badge-bad"}`;
       $("resultMeta").textContent = `البريد: ${state.email} — الوظيفة: ${state.role} — حد النجاح: ${PASS_SCORE}/100`;
 
-      $("mcqOut").textContent = mcqScore;
-      $("tfOut").textContent = tfScore;
-      $("openOut").textContent = openScore;
+      $("mcqOut").textContent = `${mcqScore} / 40`;
+      $("tfOut").textContent = `${tfScore} / 20`;
+      $("openOut").textContent = `${openScore} / 40`;
       $("totalOut").textContent = `${total} / 100`;
 
-      const list = $("openFeedbackList");
-      list.innerHTML = openFeedback.map((item) => `
-        <div class="feedback-item">
-          <div style="font-weight:700;">${item.question}</div>
-          <div style="color:var(--muted); font-size:13px; margin:4px 0;">الدرجة: ${item.score} / ${item.maxPts}</div>
-          <div>${item.comment}</div>
+      $("feedbackList").innerHTML = feedbackItems.map((it) => `
+        <div class="q-item">
+          <div style="font-weight:700;">[${it.section}] ${it.title}</div>
+          <div class="fb ${it.ok ? "fb-ok" : "fb-bad"}">${it.text}</div>
+          ${it.model ? `<div class="model hidden"><strong>الإجابة النموذجية:</strong> ${it.model}</div>` : ""}
         </div>
       `).join("");
     }
@@ -672,9 +742,7 @@
         }
         const data = await res.json();
         const records = data.records || [];
-        const tbody = $("adminTableBody");
-
-        tbody.innerHTML = records.map((r) => {
+        $("adminTableBody").innerHTML = records.map((r) => {
           const isPassed = computePassed(r.total, r.passed);
           const statusLabel = isPassed ? "ناجح" : "راسب";
           const statusClass = isPassed ? "badge-ok" : "badge-bad";
@@ -723,6 +791,9 @@
     });
     $("toggleAdminBtn").addEventListener("click", () => {
       $("adminCard").classList.toggle("hidden");
+    });
+    $("toggleModelsBtn").addEventListener("click", () => {
+      document.querySelectorAll("#feedbackList .model").forEach((el) => el.classList.toggle("hidden"));
     });
     $("loadResultsBtn").addEventListener("click", loadAdminResults);
   </script>
