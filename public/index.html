@@ -111,7 +111,10 @@ th,td{border-bottom:1px solid var(--line);padding:10px;text-align:right}
     <div class="form">
       <label class="field">البريد الإلكتروني<input id="email" type="email" placeholder="name@bosta.co" autocomplete="email"></label>
       <label class="field">المسمى الوظيفي / الدفعة<input id="role" type="text" value="Account Manager"></label>
-      <button class="btn primary" id="start" type="button">بدء الاختبار</button>
+      <button class="btn primary" id="send" type="button">أرسل كود الدخول</button>
+      <label class="field">الكود اللي وصلك على الإيميل<input id="code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label>
+      <button class="btn" id="start" type="button">دخول الاختبار</button>
+      <div id="info" class="hidden" role="status"></div>
       <div class="msg hidden" id="loginMsg"></div>
     </div>
   </section>
@@ -120,6 +123,7 @@ th,td{border-bottom:1px solid var(--line);padding:10px;text-align:right}
     <aside class="panel route">
       <div id="progressText" style="font-weight:700;margin-bottom:6px"></div>
       <div class="track"><i id="progressBar"></i></div>
+      <div id="saved" class="count" role="status"></div>
       <div id="groups"></div>
     </aside>
     <div class="panel">
@@ -164,35 +168,87 @@ const say = (id, text) => { $(id).textContent = text || ""; show(id, !!text); };
 const sectionOf = (q) => q.type === "open" ? q.kind : q.type;
 const has = (k) => String(S.answers[k] ?? "").trim() !== "";
 
-let Q = [], S = null, tick = null, busy = false;
+let Q = [], S = null, tick = null, busy = false, timer = null, chain = Promise.resolve(true), dirty = false;
 
-function save() { try { localStorage.setItem(DRAFT, JSON.stringify(S)); } catch {} }
-function draft() { try { return JSON.parse(localStorage.getItem(DRAFT)); } catch { return null; } }
+function auth() { return { email: S.email, token: S.token }; }
+function remember() { try { localStorage.setItem(DRAFT, JSON.stringify(auth())); } catch {} }
+function forget() { try { localStorage.removeItem(DRAFT); } catch {} }
 
 async function api(url, options) {
   const r = await fetch(url, options);
   const data = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(data.error || "تعذر الاتصال بالسيرفر، حاول مرة أخرى.");
+  if (!r.ok) throw Object.assign(new Error(data.error || "تعذر الاتصال بالسيرفر، حاول مرة أخرى."), { status: r.status });
   return data;
+}
+const post = (url, body) => api(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+
+function save() {
+  dirty = true; $("saved").textContent = "جاري الحفظ…";
+  clearTimeout(timer); timer = setTimeout(flush, 2500);
+}
+
+// الحفظ بالترتيب حتى لا تكتب نسخة قديمة فوق أحدث
+function flush() {
+  clearTimeout(timer);
+  chain = chain.then(async () => {
+    if (!dirty) return true;
+    dirty = false;
+    try {
+      await post("/api/session", { action: "save", ...auth(), state: JSON.stringify({ i: S.i, answers: S.answers, flags: S.flags }) });
+      $("saved").textContent = "إجاباتك محفوظة";
+      return true;
+    } catch (e) {
+      dirty = true;
+      if (e.status === 401) kick(e.message);
+      else { $("saved").textContent = "لم يتم الحفظ، جاري المحاولة"; timer = setTimeout(flush, 5000); }
+      return false;
+    }
+  });
+  return chain;
+}
+
+function kick(message) {
+  clearInterval(tick); clearTimeout(timer); forget(); S = null; dirty = false;
+  show("quiz", false); show("wait", false); show("timer", false); show("login"); say("loginMsg", message);
+}
+
+function open_(email, token, data) {
+  let st = {};
+  try { st = JSON.parse(data.state || "{}"); } catch {}
+  S = { email, token, i: st.i || 0, answers: st.answers || {}, flags: st.flags || {}, end: Date.now() + data.remaining };
+  Q = data.questions; remember();
+  show("login", false); show("result", false); show("quiz"); show("timer");
+  buildRoute(); render();
+  clearInterval(tick); tick = setInterval(clock, 1000); clock();
+}
+
+const emailValue = () => $("email").value.trim().toLowerCase();
+
+async function sendCode() {
+  say("loginMsg"); say("info"); $("send").disabled = true;
+  try {
+    await post("/api/session", { action: "requestCode", email: emailValue() });
+    say("info", "بعتنالك الكود. راجع الإيميل و Spam."); $("code").focus();
+  } catch (e) { say("loginMsg", e.message); }
+  finally { $("send").disabled = false; }
 }
 
 async function start() {
-  const email = $("email").value.trim().toLowerCase();
-  if (!email.includes("@")) return say("loginMsg", "اكتب بريداً إلكترونياً صحيحاً.");
   say("loginMsg"); $("start").disabled = true;
   try {
-    const status = await api(`/api/results?email=${encodeURIComponent(email)}`);
-    if (status.locked) return say("loginMsg", "تم تسليم الاختبار لهذا البريد من قبل. اطلب من المشرف فك القفل.");
-    Q = (await api("/api/quiz")).questions;
-    const old = draft();
-    S = old && old.email === email ? old
-      : { email, role: $("role").value.trim() || "Account Manager", i: 0, answers: {}, flags: {}, end: Date.now() + SECONDS * 1000 };
-    save();
-    show("login", false); show("result", false); show("quiz"); show("timer");
-    buildRoute(); render();
-    tick = setInterval(clock, 1000); clock();
+    const email = emailValue();
+    const data = await post("/api/session", { action: "verifyCode", email, code: $("code").value, role: $("role").value.trim() });
+    open_(email, data.token, data);
   } catch (e) { say("loginMsg", e.message); }
   finally { $("start").disabled = false; }
+}
+
+async function restore() {
+  try {
+    const old = JSON.parse(localStorage.getItem(DRAFT));
+    if (!old) return;
+    open_(old.email, old.token, await post("/api/session", { action: "resume", ...old }));
+  } catch (e) { if (e.status === 400 || e.status === 401) forget(); say("loginMsg", e.message); }
 }
 
 function clock() {
@@ -253,42 +309,40 @@ function askSubmit() {
 }
 
 async function submit() {
-  if (busy) return;
+  if (busy || !S) return;
   busy = true; clearInterval(tick);
   show("confirm", false); say("quizMsg"); show("quiz", false); show("wait");
   try {
-    const out = await api("/api/quiz", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email: S.email, role: S.role, answers: S.answers }) });
-    try { localStorage.removeItem(DRAFT); } catch {}
-    show("wait", false); show("timer", false); renderResult(out);
+    if (!(await flush())) throw new Error("تعذر حفظ آخر إجاباتك. راجع النت وأعد التسليم.");
+    const out = await post("/api/quiz", auth());
+    forget(); S = null; show("wait", false); show("timer", false); renderResult(out);
   } catch (e) {
-    // الإجابات محفوظة، ويمكن إعادة التسليم
+    if (!S) return;
+    if (e.status === 401) return kick(e.message);
     show("wait", false); show("quiz"); say("quizMsg", e.message);
     if (S.end > Date.now()) tick = setInterval(clock, 1000);
   } finally { busy = false; }
 }
 
 function renderResult(o) {
-  const bar = (name, v, max) => `<div class="bar"><div><span>${name}</span><span>${v} / ${max}</span></div><div class="track"><i data-w="${v / max * 100}"></i></div></div>`;
+  const bar = (name, v, max) => `<div class="bar"><div><span>${name}</span><span>${v} / ${max}</span></div><div class="track"><i style="width:${v / max * 100}%"></i></div></div>`;
   $("result").innerHTML = `
     <div class="score-row">
-      <div><h2>نتيجتك</h2><div class="big"><span id="total">0</span><small> / 100</small></div></div>
+      <div><h2>نتيجتك</h2><div class="big">${o.total}<small> / 100</small></div></div>
       <div class="stamp ${o.passed ? "ok" : "bad"}">${o.passed ? "ناجح" : "لم تنجح"}</div>
     </div>
-    ${o.saved ? "" : `<div class="msg">نتيجتك لم تُحفظ في الشيت. صوّر الشاشة وأرسلها للمشرف.</div>`}
     <div class="bars">${bar("اختيار من متعدد", o.mcq, 40)}${bar("صح وخطأ", o.tf, 20)}${bar("مقالي وحالات عملية", o.open, 40)}</div>
+    <p>تم تسجيل نتيجتك. راجع إجاباتك الآن، فالصفحة لن تظهر مرة أخرى.</p>
     <div class="filters"><button type="button" class="btn on" data-f="all">كل الأسئلة</button><button type="button" class="btn" data-f="bad">اللي محتاج مراجعة</button></div>
     ${Q.map((q, i) => {
-      const r = o.results[q.key], good = r.score >= q.pts * .6, a = S.answers[q.key];
-      const mine = !has(q.key) ? "لم تجب" : q.type === "mcq" ? q.opts[a] : q.type === "tf" ? (a ? "صح" : "خطأ") : a;
+      const r = o.results[q.key], a = o.answers[q.key], good = r.score >= q.pts * .6;
+      const mine = String(a ?? "").trim() === "" ? "لم تجب" : q.type === "mcq" ? q.opts[a] : q.type === "tf" ? (a ? "صح" : "خطأ") : a;
+      const note = q.type === "open" ? r.comment : r.score ? "إجابة صحيحة" : "الصحيح: " + r.correct;
       return `<div class="item" data-good="${r.score === q.pts}"><b>${i+1}. ${esc(q.q)}</b><p>إجابتك: ${esc(mine)}</p>
-        <div class="tag ${good ? "ok" : "bad"}">${r.score} / ${q.pts} — ${esc(q.type === "open" ? r.comment : r.score ? "إجابة صحيحة" : "الصحيح: " + r.correct)}</div>
+        <div class="tag ${good ? "ok" : "bad"}">${r.score} / ${q.pts} — ${esc(note)}</div>
         ${r.model ? `<details><summary>الإجابة النموذجية</summary><p>${esc(r.model)}</p></details>` : ""}</div>`;
     }).join("")}`;
   show("result"); scrollTo(0, 0);
-  requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll("#result [data-w]").forEach((e) => e.style.width = e.dataset.w + "%")));
-  const t0 = performance.now();
-  (function count(t) { const p = Math.max(0, Math.min(1, (t - t0) / 900)); $("total").textContent = p === 1 ? o.total : Math.floor(o.total * p); if (p < 1) requestAnimationFrame(count); })(t0);
   $("result").querySelectorAll("[data-f]").forEach((b) => b.onclick = () => {
     $("result").querySelectorAll("[data-f]").forEach((x) => x.classList.toggle("on", x === b));
     $("result").querySelectorAll(".item").forEach((it) => it.classList.toggle("hidden", b.dataset.f === "bad" && it.dataset.good === "true"));
@@ -314,8 +368,10 @@ $("rows").onclick = async (e) => {
     loadAdmin();
   } catch (err) { say("adminMsg", err.message); }
 };
+$("send").onclick = sendCode;
 $("start").onclick = start;
-$("email").onkeydown = (e) => { if (e.key === "Enter") start(); };
+$("email").onkeydown = (e) => { if (e.key === "Enter") sendCode(); };
+$("code").onkeydown = (e) => { if (e.key === "Enter") start(); };
 $("groups").onclick = (e) => { if (e.target.dataset.i) go(+e.target.dataset.i); };
 $("prev").onclick = () => go(S.i - 1);
 $("next").onclick = () => go(S.i + 1);
@@ -330,6 +386,8 @@ document.addEventListener("keydown", (e) => {
   const b = $("qBody").querySelectorAll(".opt")[Number(e.key) - 1];
   if (b) b.click();
 });
+document.addEventListener("visibilitychange", () => { if (document.hidden && S) flush(); });
+restore();
 </script>
 </body>
 </html>
