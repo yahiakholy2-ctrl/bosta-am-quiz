@@ -1,3 +1,4 @@
+import { sheet, fail } from "./_sheet.js";
 import { MCQ, TF, OPEN } from "./_quiz.js";
 
 const PASS_SCORE = 60;
@@ -79,48 +80,30 @@ async function gradeBatch(items, deadline) {
   throw lastError || new Error("Groq timeout");
 }
 
-async function sheet(url, init) {
-  const r = await fetch(url, init);
-  const data = await r.json();
-  if (!r.ok || data.error || data.success === false) throw new Error(data.error || "sheet error");
-  return data;
-}
-
 export default async function handler(req, res) {
-  if (req.method === "GET") {
-    return res.status(200).json({
-      questions: QUESTIONS.map(({ key, type, kind, id, q, opts, pts }) => ({ key, type, kind, id, q, opts, pts }))
-    });
-  }
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
-
-  const { email = "", role = "", answers = {} } = req.body || {};
-  const mail = String(email).trim().toLowerCase();
-  if (!mail.includes("@")) return res.status(400).json({ error: "البريد الإلكتروني غير صحيح." });
-
-  const webhook = process.env.RESULTS_WEBHOOK_URL;
-  if (!webhook || !process.env.GROQ_API_KEY) {
-    return res.status(500).json({ error: "إعدادات السيرفر ناقصة (RESULTS_WEBHOOK_URL / GROQ_API_KEY)." });
+  if (!process.env.RESULTS_WEBHOOK_URL || !process.env.WEBHOOK_SECRET || !process.env.GROQ_API_KEY) {
+    return res.status(500).json({ error: "إعدادات السيرفر ناقصة." });
   }
+  const { email, token } = req.body || {};
+  const auth = { email, token };
 
+  // الإجابات تُقرأ من الشيت فقط، وليس من المتصفح
+  let answers;
   try {
-    const status = await sheet(`${webhook}?email=${encodeURIComponent(mail)}`);
-    if (status.locked) return res.status(409).json({ error: "تم تسليم الاختبار لهذا البريد من قبل." });
+    const claim = await sheet("claim", auth);
+    answers = JSON.parse(claim.state || "{}").answers || {};
   } catch (err) {
-    console.error(err);
-    return res.status(503).json({ error: "تعذر التحقق من حالة الحساب. حاول مرة أخرى." });
+    return fail(res, err);
   }
 
-  const deadline = Date.now() + 50000;
+  const deadline = Date.now() + 45000;
   const results = {};
   const scores = { mcq: 0, tf: 0, open: 0 };
-
   for (const q of QUESTIONS.filter((x) => x.type !== "open")) {
-    const given = answers[q.key];
-    const ok = given === q.ans;
+    const ok = answers[q.key] === q.ans;
     if (ok) scores[q.type] += q.pts;
-    const correct = q.type === "mcq" ? q.opts[q.ans] : q.ans ? "صح" : "خطأ";
-    results[q.key] = { score: ok ? q.pts : 0, correct };
+    results[q.key] = { score: ok ? q.pts : 0, correct: q.type === "mcq" ? q.opts[q.ans] : q.ans ? "صح" : "خطأ" };
   }
 
   try {
@@ -135,27 +118,13 @@ export default async function handler(req, res) {
         results[x.key] = { ...graded, model: x.model };
       }
     }
+    const total = scores.mcq + scores.tf + scores.open;
+    const passed = total >= PASS_SCORE;
+    await sheet("submit", { ...auth, mcqScore: scores.mcq, tfScore: scores.tf, openScore: scores.open, total, passed });
+    return res.status(200).json({ ...scores, total, passed, results, answers });
   } catch (err) {
     console.error(err);
-    return res.status(503).json({ error: "خدمة التصحيح مشغولة أو متوقفة. إجاباتك محفوظة، أعد التسليم بعد دقيقة." });
+    await sheet("release", auth).catch(() => {});
+    return res.status(503).json({ error: "تعذر التصحيح الآن. إجاباتك محفوظة، أعد التسليم بعد دقيقة." });
   }
-
-  const total = scores.mcq + scores.tf + scores.open;
-  const passed = total >= PASS_SCORE;
-  let saved = true;
-  try {
-    await sheet(webhook, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        action: "submit", email: mail, role: String(role).slice(0, 100),
-        mcqScore: scores.mcq, tfScore: scores.tf, openScore: scores.open, total, passed
-      })
-    });
-  } catch (err) {
-    console.error(err);
-    saved = false;
-  }
-
-  return res.status(200).json({ ...scores, total, passed, saved, results });
 }
