@@ -6,178 +6,110 @@
   <title>أكاديمية بوسطة — تحدي مديري الحسابات</title>
   <style>
     :root {
-      --bg: #f3f4f6;
-      --card: #ffffff;
-      --ink: #111827;
-      --muted: #6b7280;
-      --red: #e11d2e;
-      --red-dark: #9f1220;
-      --soft: #fff1f2;
-      --border: #e5e7eb;
-      --ok: #15803d;
-      --ok-bg: #dcfce7;
-      --bad: #b91c1c;
-      --bad-bg: #fee2e2;
+      --bg: #f3f4f6; --card: #ffffff; --ink: #111827; --muted: #6b7280;
+      --red: #e11d2e; --red-dark: #9f1220; --soft: #fff1f2; --border: #e5e7eb;
+      --ok: #15803d; --ok-bg: #dcfce7; --bad: #b91c1c; --bad-bg: #fee2e2;
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0;
-      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      margin: 0; font-family: "Segoe UI", Tahoma, Arial, sans-serif;
       background: radial-gradient(circle at top, #ffe4e6 0%, var(--bg) 45%);
-      color: var(--ink);
-      line-height: 1.65;
+      color: var(--ink); line-height: 1.65;
     }
-
-    /* شريط علوي ثابت فيه التقدم والعداد */
     .topbar {
       position: sticky; top: 0; z-index: 60;
-      background: rgba(17, 24, 39, 0.94);
-      backdrop-filter: blur(8px);
-      color: #fff;
-      border-bottom: 1px solid rgba(255,255,255,.12);
+      background: rgba(17,24,39,.95); backdrop-filter: blur(8px); color: #fff;
     }
     .topbar-inner {
       max-width: 980px; margin: 0 auto; padding: 10px 16px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     }
     .brand-mini { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 14px; }
-    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--red); box-shadow: 0 0 10px var(--red); }
-    .stats { display: flex; align-items: center; gap: 10px; font-size: 13px; }
-    .chip { background: rgba(255,255,255,.12); padding: 5px 11px; border-radius: 999px; font-weight: 700; }
-    .timer.warn { background: #b45309; color: #fff; }
-    .timer.danger { background: var(--red); animation: pulse 1s infinite; }
-    .progress-track { height: 5px; background: rgba(255,255,255,.14); width: 100%; }
-    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--red), #fb7185); transition: width .3s ease; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--red); }
+    .chip { background: rgba(255,255,255,.14); padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+    .progress-track { height: 5px; background: rgba(255,255,255,.15); }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--red), #fb7185); transition: width .3s; }
 
     .wrap { max-width: 980px; margin: 22px auto 80px; padding: 0 16px; }
-
     .hero {
       background: linear-gradient(135deg, #111827 0%, #2c0f16 100%);
       color: #fff; border-radius: 22px; padding: 32px 24px; text-align: center;
       box-shadow: 0 18px 40px rgba(17,24,39,.18);
-      animation: fadeIn .45s ease;
     }
-    .logo-box {
-      display: inline-flex; align-items: center; gap: 10px;
-      background: var(--red); padding: 8px 18px; border-radius: 999px;
-      font-weight: 900; font-size: 17px; letter-spacing: .5px;
-    }
+    .logo-img { height: 54px; object-fit: contain; background: #fff; padding: 6px 14px; border-radius: 12px; }
     .hero h1 { margin: 16px 0 8px; font-size: 28px; }
-    .hero p { margin: 0 auto 18px; max-width: 650px; color: #e5e7eb; }
-    .hero-img {
-      width: 100%; max-height: 220px; object-fit: cover;
-      border-radius: 14px; margin-bottom: 18px; border: 1px solid rgba(255,255,255,.15);
-    }
+    .hero p { margin: 0 auto 20px; max-width: 650px; color: #e5e7eb; }
 
     .card {
       background: var(--card); border: 1px solid var(--border);
       border-radius: 18px; padding: 22px; margin-top: 18px;
       box-shadow: 0 6px 20px rgba(0,0,0,.04);
-      animation: fadeIn .35s ease;
     }
     .card-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      display: flex; align-items: center; justify-content: space-between;
       border-bottom: 2px solid var(--soft); padding-bottom: 10px; margin-bottom: 16px;
     }
     .card-head h2 { margin: 0; font-size: 19px; color: var(--red-dark); }
+    .q-pts { color: var(--muted); font-size: 12px; background: #f3f4f6; padding: 3px 9px; border-radius: 999px; font-weight: 700; }
 
     .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
     input, textarea {
       width: 100%; padding: 12px 14px; border: 1.5px solid var(--border);
       border-radius: 12px; font-family: inherit; font-size: 14px; background: #fff;
-      transition: border-color .2s, box-shadow .2s;
     }
-    input:focus, textarea:focus {
-      outline: none; border-color: var(--red); box-shadow: 0 0 0 4px rgba(225,29,46,.1);
-    }
+    input:focus, textarea:focus { outline: none; border-color: var(--red); }
     textarea { min-height: 104px; resize: vertical; }
 
     .q-item { padding: 18px 0; border-bottom: 1px dashed var(--border); }
     .q-item:last-child { border-bottom: none; }
     .q-top { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 12px; font-weight: 800; }
-    .q-pts { color: var(--muted); font-size: 12px; white-space: nowrap; background: #f3f4f6; padding: 3px 9px; border-radius: 999px; }
 
-    /* اختيارات مربعات واضحة */
-    .options-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 10px;
-    }
+    .options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
     .opt-card {
-      position: relative;
-      display: flex; align-items: flex-start; gap: 10px;
-      padding: 13px 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      background: #fafafa;
-      cursor: pointer;
-      transition: all .18s ease;
-      user-select: none;
+      display: flex; align-items: center; gap: 10px; padding: 13px 14px;
+      border: 1.5px solid var(--border); border-radius: 14px; background: #fafafa;
+      cursor: pointer; transition: .15s; user-select: none;
     }
-    .opt-card:hover {
-      border-color: #fda4af;
-      background: var(--soft);
-      transform: translateY(-2px);
-    }
-    .opt-card input {
-      position: absolute; opacity: 0; pointer-events: none;
-    }
+    .opt-card:hover { border-color: #fda4af; background: var(--soft); }
+    .opt-card input { display: none; }
     .opt-key {
-      min-width: 28px; height: 28px; border-radius: 8px;
-      display: grid; place-items: center;
-      background: #e5e7eb; color: #111827; font-weight: 800; font-size: 13px;
-      flex-shrink: 0;
+      min-width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center;
+      background: #e5e7eb; color: #111827; font-weight: 800; font-size: 13px; flex-shrink: 0;
     }
-    .opt-text { font-size: 14px; font-weight: 600; color: var(--ink); }
-    .opt-card.selected {
-      border-color: var(--red);
-      background: #fff1f2;
-      box-shadow: 0 6px 16px rgba(225,29,46,.12);
-    }
-    .opt-card.selected .opt-key {
-      background: var(--red);
-      color: #fff;
-    }
+    .opt-card.selected { border-color: var(--red); background: #fff1f2; }
+    .opt-card.selected .opt-key { background: var(--red); color: #fff; }
 
     .btn {
       border: none; border-radius: 12px; padding: 13px 24px;
       font-size: 15px; font-weight: 800; cursor: pointer;
-      transition: transform .15s ease, opacity .2s ease;
     }
-    .btn:hover:not(:disabled) { transform: translateY(-2px); }
-    .btn:disabled { opacity: .6; cursor: not-allowed; }
-    .btn-red { background: var(--red); color: #fff; box-shadow: 0 10px 22px rgba(225,29,46,.25); }
+    .btn-red { background: var(--red); color: #fff; }
     .btn-gray { background: #e5e7eb; color: #111827; }
 
-    /* تظهر فقط بعد الإرسال */
     .after-submit { display: none; }
     .fb { margin-top: 10px; padding: 10px 13px; border-radius: 12px; font-size: 13px; font-weight: 700; }
     .fb-ok { background: var(--ok-bg); color: var(--ok); }
     .fb-bad { background: var(--bad-bg); color: var(--bad); }
-    .model {
-      margin-top: 8px; padding: 12px 14px; border-radius: 12px;
-      background: #f8fafc; border: 1px solid #cbd5e1; font-size: 13.5px; color: #0f172a;
-    }
+    .model { margin-top: 8px; padding: 12px 14px; border-radius: 12px; background: #f8fafc; border: 1px solid #cbd5e1; font-size: 13.5px; }
 
-    .result {
-      display: none; margin-top: 22px; padding: 28px;
-      border-radius: 20px; text-align: center; border: 2px solid transparent;
-    }
+    .result { display: none; margin-top: 22px; padding: 28px; border-radius: 20px; text-align: center; border: 2px solid transparent; }
     .pass { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
     .fail { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
-
     .hidden { display: none; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .65; } }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: right; }
+    th { background: #f9fafb; }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand-mini"><span class="dot"></span> BOSTA AM ACADEMY</div>
-      <div class="stats">
+      <div class="brand-mini"><span class="dot"></span> أكاديمية بوسطة</div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
         <span class="chip" id="answeredChip">المحلول: 0 / 30</span>
-        <span class="chip timer" id="timerChip">الوقت: 45:00</span>
+        <span class="chip" id="timerChip">الوقت: 45:00</span>
+        <button type="button" class="btn btn-gray" style="padding:6px 12px;font-size:12px;" id="adminOpenBtn">لوحة المشرف</button>
       </div>
     </div>
     <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
@@ -185,46 +117,35 @@
 
   <main class="wrap">
     <section class="hero" id="heroSection">
-      <div class="logo-box">BOSTA • AM CHALLENGE</div>
+      <img class="logo-img" src="/bosta-logo.png" alt="Bosta Logo" onerror="this.style.display='none'" />
       <h1>أكاديمية بوسطة — تحدي مديري الحسابات</h1>
-      <p>امتحان تفاعلي بمربعات اختيار، عداد وقت، وتصحيح ذكي. الإجابات النموذجية لا تظهر إلا بعد تسليم الامتحان.</p>
-      <img
-        class="hero-img"
-        src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80"
-        alt="إدارة شحنات ولوجستيات"
-      />
+      <p>سجّل بإيميلك والوظيفة وابدأ الاختبار. الإجابات النموذجية لا تظهر إلا بعد التسليم.</p>
       <button type="button" class="btn btn-red" id="startBtn">ابدأ التحدي الآن</button>
     </section>
 
+    <div id="lockedBox" class="card hidden" style="text-align:center;">
+      <h2 style="color:var(--red-dark);border:none;">تم تسجيل دخولك للاختبار مسبقاً</h2>
+      <p>لا يُسمح بإعادة الاختبار إلا بعد موافقة المشرف وفك القفل لهذا البريد الإلكتروني.</p>
+    </div>
+
     <div id="quizApp" class="hidden">
       <div class="card">
-        <div class="card-head"><h2>بيانات المتسابق</h2></div>
+        <div class="card-head"><h2>بيانات المتقدم</h2></div>
         <div class="grid2">
-          <input type="text" id="nameInput" placeholder="الاسم الكامل" required />
-          <input type="text" id="squadInput" placeholder="الدفعة / الفريق" />
+          <input type="email" id="emailInput" placeholder="البريد الإلكتروني" required />
+          <input type="text" id="roleInput" placeholder="الوظيفة" required />
         </div>
       </div>
 
       <form id="quizForm">
-        <div class="card" id="mcqBox">
-          <div class="card-head"><h2>الجزء الأول: اختيار من متعدد</h2><span class="q-pts">40 درجة</span></div>
-        </div>
+        <div class="card" id="mcqBox"><div class="card-head"><h2>الجزء الأول: اختيار من متعدد</h2><span class="q-pts">40 درجة</span></div></div>
+        <div class="card" id="tfBox"><div class="card-head"><h2>الجزء الثاني: صح أو خطأ</h2><span class="q-pts">20 درجة</span></div></div>
+        <div class="card" id="essayBox"><div class="card-head"><h2>الجزء الثالث: أسئلة مقالية</h2><span class="q-pts">20 درجة</span></div></div>
+        <div class="card" id="caseBox"><div class="card-head"><h2>الجزء الرابع: حالات عملية</h2><span class="q-pts">20 درجة</span></div></div>
 
-        <div class="card" id="tfBox">
-          <div class="card-head"><h2>الجزء الثاني: صح أو خطأ</h2><span class="q-pts">20 درجة</span></div>
-        </div>
-
-        <div class="card" id="essayBox">
-          <div class="card-head"><h2>الجزء الثالث: أسئلة مقالية (Groq AI)</h2><span class="q-pts">20 درجة</span></div>
-        </div>
-
-        <div class="card" id="caseBox">
-          <div class="card-head"><h2>الجزء الرابع: حالات عملية (Groq AI)</h2><span class="q-pts">20 درجة</span></div>
-        </div>
-
-        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;">
-          <button type="submit" class="btn btn-red" id="submitBtn">تسليم وتصحيح الامتحان</button>
-          <button type="button" class="btn btn-gray after-submit" id="printBtn" onclick="window.print()">طباعة النتيجة / PDF</button>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;">
+          <button type="submit" class="btn btn-red" id="submitBtn">تسليم وتصحيح الاختبار</button>
+          <button type="button" class="btn btn-gray after-submit" onclick="window.print()">طباعة النتيجة / PDF</button>
         </div>
       </form>
 
@@ -234,6 +155,15 @@
         <p id="resDetail" style="margin:8px 0 0;font-weight:700;"></p>
       </section>
     </div>
+
+    <section class="card hidden" id="adminPanel">
+      <div class="card-head"><h2>لوحة المشرف — النتائج وإدارة الإعادة</h2></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <input type="password" id="adminPinInput" placeholder="رمز المشرف" style="max-width:240px;" />
+        <button type="button" class="btn btn-red" id="loadResultsBtn">عرض النتائج</button>
+      </div>
+      <div id="adminTableWrap"></div>
+    </section>
   </main>
 
   <script>
@@ -260,7 +190,6 @@
       { id:19, q:"أكبر فخ يضيع وقت الأكونت مانجر:", opts:["التوثيق","الغرق في مشكلة واحدة وتجاهل باقي المحفظة","المراجعة الصباحية","المبادرة"], ans:1, pts:2 },
       { id:20, q:"التوازن الصحيح في عقلية الأكونت مانجر:", opts:["محامي للعميل ضد الشركة","موظف أعذار","شفافية وبديل عملي دون تحيز أعمى أو أعذار","تجاهل الشكاوى"], ans:2, pts:2 }
     ];
-
     const TF = [
       { id:1, q:"أسعار EGY-2A تشمل 14% ضريبة القيمة المضافة.", ans:false, pts:2 },
       { id:2, q:"مقارنة الفترات في Smileys تتطلب تساوي وتغطية الأيام الفعلية.", ans:true, pts:2 },
@@ -273,7 +202,6 @@
       { id:9, q:"توثيق الاتفاقات يمنع فخ الوعود العائمة.", ans:true, pts:2 },
       { id:10, q:"قول «هسأل وأرجعلك» يضعف الاحترام المهني.", ans:false, pts:2 }
     ];
-
     const OPEN = [
       { kind:"essay", id:1, pts:5, q:"اشرح أدوار الأكونت مانجر الأربعة وفرقها عن السيلز والدعم.", model:"بناء العلاقات، صوت العميل، مستشار نمو، وتنسيق التوقعات؛ يختلف عن السيلز (الجذب قبل التعاقد) والدعم (رد الفعل وإغلاق البلاغ)." },
       { kind:"essay", id:2, pts:5, q:"وضح ربط Smileys وFreshdesk وBosta Admin عند تراجع حجم الشحنات المستلمة.", model:"مقارنة Created vs Picked up وDelivery State مع Pickup Requests في Smileys ثم مراجعة تذاكر الاستلام في Freshdesk وجدولة الاستلامات." },
@@ -283,9 +211,7 @@
       { kind:"case", id:2, pts:10, q:"حالة 2: محفظة مزدحمة وتاجر صغير يكثر الاتصال. كيف تقسّم وقتك وتقترح عليه نمواً؟", model:"ترتيب الأولويات بجدول واضح، تفهم قلق التاجر الصغير، متابعة موثقة، واقتراح خطوة نمو مناسبة." }
     ];
 
-    let secondsLeft = 45 * 60;
-    let timerInterval = null;
-    let submitted = false;
+    let secondsLeft = 45 * 60, timerInterval = null, submitted = false;
 
     function startTimer() {
       const chip = document.getElementById("timerChip");
@@ -295,13 +221,7 @@
         const m = String(Math.floor(Math.max(0, secondsLeft) / 60)).padStart(2, "0");
         const s = String(Math.max(0, secondsLeft) % 60).padStart(2, "0");
         chip.textContent = `الوقت: ${m}:${s}`;
-        chip.classList.remove("warn", "danger");
-        if (secondsLeft <= 120) chip.classList.add("danger");
-        else if (secondsLeft <= 600) chip.classList.add("warn");
-        if (secondsLeft <= 0) {
-          clearInterval(timerInterval);
-          document.getElementById("quizForm").requestSubmit();
-        }
+        if (secondsLeft <= 0) document.getElementById("quizForm").requestSubmit();
       }, 1000);
     }
 
@@ -309,7 +229,6 @@
       document.getElementById("heroSection").classList.add("hidden");
       document.getElementById("quizApp").classList.remove("hidden");
       startTimer();
-      window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
     const mcqBox = document.getElementById("mcqBox");
@@ -322,12 +241,9 @@
         item.opts.map((o, i) => `
           <label class="opt-card" data-group="m_${item.id}">
             <input type="radio" name="m_${item.id}" value="${i}" required />
-            <span class="opt-key">${KEYS_AR[i]}</span>
-            <span class="opt-text">${o}</span>
-          </label>`
-        ).join("") +
-        `</div>` +
-        `<div class="fb after-submit" id="fb_m_${item.id}"></div>`;
+            <span class="opt-key">${KEYS_AR[i]}</span><span>${o}</span>
+          </label>`).join("") +
+        `</div><div class="fb after-submit" id="fb_m_${item.id}"></div>`;
       mcqBox.appendChild(d);
     });
 
@@ -338,11 +254,9 @@
       d.innerHTML =
         `<div class="q-top"><span>${item.id}. ${item.q}</span><span class="q-pts">${item.pts} درجات</span></div>` +
         `<div class="options-grid">` +
-        `[["true","صح"],["false","خطأ"]].map(([val,txt],i)=> ... )` +
-        `<label class="opt-card" data-group="t_${item.id}"><input type="radio" name="t_${item.id}" value="true" required /><span class="opt-key">✓</span><span class="opt-text">صح</span></label>` +
-        `<label class="opt-card" data-group="t_${item.id}"><input type="radio" name="t_${item.id}" value="false" required /><span class="opt-key">✕</span><span class="opt-text">خطأ</span></label>` +
-        `</div>` +
-        `<div class="fb after-submit" id="fb_t_${item.id}"></div>`;
+        `<label class="opt-card" data-group="t_${item.id}"><input type="radio" name="t_${item.id}" value="true" required /><span class="opt-key">✓</span><span>صح</span></label>` +
+        `<label class="opt-card" data-group="t_${item.id}"><input type="radio" name="t_${item.id}" value="false" required /><span class="opt-key">✕</span><span>خطأ</span></label>` +
+        `</div><div class="fb after-submit" id="fb_t_${item.id}"></div>`;
       tfBox.appendChild(d);
     });
 
@@ -353,49 +267,47 @@
       d.className = "q-item";
       d.innerHTML =
         `<div class="q-top"><span>${item.id}. ${item.q}</span><span class="q-pts">${item.pts} درجات</span></div>` +
-        `<textarea id="o_${item.kind}_${item.id}" placeholder="اكتب إجابتك بوضوح..."></textarea>` +
+        `<textarea id="o_${item.kind}_${item.id}" placeholder="اكتب إجابتك بأسلوبك..."></textarea>` +
         `<div class="fb after-submit" id="fb_o_${item.kind}_${item.id}"></div>` +
-        `<div class="model after-submit"><strong>الإجابة النموذجية:</strong> ${item.model}</div>`;
+        `<div class="model after-submit"><strong>نموذج استرشادي:</strong> ${item.model}</div>`;
       (item.kind === "essay" ? essayBox : caseBox).appendChild(d);
     });
 
-    function updateProgress() {
-      const total = MCQ.length + TF.length;
-      const answered = document.querySelectorAll('input[type="radio"]:checked').length;
-      document.getElementById("answeredChip").textContent = `المحلول: ${answered} / ${total}`;
-      document.getElementById("progressBar").style.width = `${Math.round((answered / total) * 100)}%`;
-    }
-
     document.getElementById("quizForm").addEventListener("change", e => {
       if (e.target.type === "radio") {
-        const name = e.target.name;
-        document.querySelectorAll(`.opt-card[data-group="${name}"]`).forEach(c => c.classList.remove("selected"));
+        document.querySelectorAll(`.opt-card[data-group="${e.target.name}"]`).forEach(c => c.classList.remove("selected"));
         e.target.closest(".opt-card")?.classList.add("selected");
-        updateProgress();
+        const answered = document.querySelectorAll('input[type="radio"]:checked').length;
+        document.getElementById("answeredChip").textContent = `المحلول: ${answered} / 30`;
+        document.getElementById("progressBar").style.width = `${Math.round((answered / 30) * 100)}%`;
       }
     });
 
-    async function gradeWithGroq(item, answer) {
-      try {
-        const res = await fetch("/api/grade", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ question: item.q, modelAnswer: item.model, traineeAnswer: answer, maxPts: item.pts })
-        });
-        if (!res.ok) throw new Error();
-        return await res.json();
-      } catch {
-        const score = answer.trim().length > 40 ? Math.round(item.pts * 0.7) : (answer.trim() ? Math.round(item.pts * 0.4) : 0);
-        return { score, comment: "تقييم احتياطي محلي (تأكد من إعداد GROQ_API_KEY على Vercel)." };
-      }
+    async function gradeSemantic(item, answer) {
+      const res = await fetch("/api/grade", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: item.q, modelAnswer: item.model, traineeAnswer: answer, maxPts: item.pts })
+      });
+      if (!res.ok) throw new Error("grade failed");
+      return await res.json();
     }
 
     document.getElementById("quizForm").addEventListener("submit", async e => {
       e.preventDefault();
       if (submitted) return;
+      const email = document.getElementById("emailInput").value.trim().toLowerCase();
+      const role = document.getElementById("roleInput").value.trim();
+
+      const lockCheck = await fetch(`/api/results?email=${encodeURIComponent(email)}`).then(r => r.ok ? r.json() : null).catch(() => null);
+      if (lockCheck && lockCheck.locked) {
+        document.getElementById("quizApp").classList.add("hidden");
+        document.getElementById("lockedBox").classList.remove("hidden");
+        return;
+      }
+
       submitted = true;
       clearInterval(timerInterval);
-
       const btn = document.getElementById("submitBtn");
       btn.disabled = true; btn.textContent = "جاري التصحيح...";
 
@@ -403,14 +315,8 @@
       MCQ.forEach(item => {
         const chosen = document.querySelector(`input[name="m_${item.id}"]:checked`);
         const fb = document.getElementById(`fb_m_${item.id}`);
-        if (chosen && Number(chosen.value) === item.ans) {
-          mcqScore += item.pts;
-          fb.className = "fb fb-ok";
-          fb.textContent = "إجابة صحيحة ✓";
-        } else {
-          fb.className = "fb fb-bad";
-          fb.textContent = `غير صحيح — الصحيح: (${KEYS_AR[item.ans]}) ${item.opts[item.ans]}`;
-        }
+        if (chosen && Number(chosen.value) === item.ans) { mcqScore += item.pts; fb.className = "fb fb-ok"; fb.textContent = "صحيح ✓"; }
+        else { fb.className = "fb fb-bad"; fb.textContent = `غير صحيح — الصحيح: (${KEYS_AR[item.ans]}) ${item.opts[item.ans]}`; }
       });
 
       let tfScore = 0;
@@ -418,20 +324,15 @@
         const chosen = document.querySelector(`input[name="t_${item.id}"]:checked`);
         const fb = document.getElementById(`fb_t_${item.id}`);
         const val = chosen ? chosen.value === "true" : null;
-        if (val === item.ans) {
-          tfScore += item.pts;
-          fb.className = "fb fb-ok";
-          fb.textContent = "إجابة صحيحة ✓";
-        } else {
-          fb.className = "fb fb-bad";
-          fb.textContent = `غير صحيح — الإجابة الصحيحة: ${item.ans ? "صح" : "خطأ"}`;
-        }
+        if (val === item.ans) { tfScore += item.pts; fb.className = "fb fb-ok"; fb.textContent = "صحيح ✓"; }
+        else { fb.className = "fb fb-bad"; fb.textContent = `غير صحيح — الإجابة: ${item.ans ? "صح" : "خطأ"}`; }
       });
 
       let openScore = 0;
       for (const item of OPEN) {
         const ans = document.getElementById(`o_${item.kind}_${item.id}`).value;
-        const r = await gradeWithGroq(item, ans);
+        let r = { score: 0, comment: "تعذر التصحيح التلقائي حالياً." };
+        try { r = await gradeSemantic(item, ans); } catch {}
         openScore += Number(r.score) || 0;
         const fb = document.getElementById(`fb_o_${item.kind}_${item.id}`);
         fb.className = "fb " + (r.score >= item.pts * 0.6 ? "fb-ok" : "fb-bad");
@@ -441,16 +342,47 @@
       document.querySelectorAll(".after-submit").forEach(el => el.style.display = "block");
       const total = mcqScore + tfScore + openScore;
       const passed = total >= 75;
-      const name = document.getElementById("nameInput").value.trim() || "متسابق";
+
+      await fetch("/api/results", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, role, mcqScore, tfScore, openScore, total, passed })
+      }).catch(() => {});
+
       const box = document.getElementById("resultBox");
       box.style.display = "block";
       box.className = "result " + (passed ? "pass" : "fail");
-      document.getElementById("resTitle").textContent = passed ? `مبروك يا ${name} — ناجح!` : `محتاج مراجعة يا ${name}`;
+      document.getElementById("resTitle").textContent = passed ? "ناجح — تم اعتماد النتيجة" : "يحتاج مراجعة — تم تسجيل النتيجة";
       document.getElementById("resScore").textContent = `${total} / 100`;
       document.getElementById("resDetail").textContent = `اختياري: ${mcqScore}/40 • صح/خطأ: ${tfScore}/20 • مقالي وحالات: ${openScore}/40`;
-      box.scrollIntoView({ behavior: "smooth" });
-      btn.textContent = "تم التسليم والتصحيح";
+      btn.textContent = "تم التسليم";
     });
+
+    document.getElementById("adminOpenBtn").onclick = () => document.getElementById("adminPanel").classList.toggle("hidden");
+
+    document.getElementById("loadResultsBtn").onclick = async () => {
+      const pin = document.getElementById("adminPinInput").value;
+      const res = await fetch(`/api/results?adminPin=${encodeURIComponent(pin)}`);
+      if (!res.ok) return alert("رمز غير صحيح");
+      const data = await res.json();
+      const rows = (data.records || []).map(r => `
+        <tr>
+          <td>${r.email}</td><td>${r.role}</td><td>${r.total}/100</td>
+          <td>${r.passed ? "ناجح" : "مراجعة"}</td><td>${r.locked ? "مقفول" : "مسموح"}</td>
+          <td><button onclick="unlockEmail('${r.email}','${pin}')">فك القفل</button></td>
+        </tr>`).join("");
+      document.getElementById("adminTableWrap").innerHTML =
+        `<table><thead><tr><th>البريد</th><th>الوظيفة</th><th>الدرجة</th><th>الحالة</th><th>الإعادة</th><th>إجراء</th></tr></thead><tbody>${rows}</tbody></table>`;
+    };
+
+    window.unlockEmail = async (email, pin) => {
+      await fetch("/api/results", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, adminPin: pin })
+      });
+      document.getElementById("loadResultsBtn").click();
+    };
   </script>
 </body>
 </html>
