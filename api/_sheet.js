@@ -4,7 +4,10 @@ export async function sheet(action, payload = {}) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ ...payload, action, secret: process.env.WEBHOOK_SECRET })
   });
-  const data = await r.json();
+  const text = await r.text();
+  let data;
+  try { data = JSON.parse(text); }
+  catch { throw new Error(`Apps Script returned non-JSON (${r.status}): ${text.slice(0, 300)}`); }
   if (data.error) throw Object.assign(new Error(data.error), { status: data.auth === false ? 401 : 400, shown: true });
   return data;
 }
