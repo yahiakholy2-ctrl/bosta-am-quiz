@@ -98,7 +98,7 @@ th,td{border-bottom:1px solid var(--line);padding:10px;text-align:right}
 <header>
   <img src="/bosta-logo.png" alt="بوسطة">
   <div class="head-side">
-    <span id="timer" class="hidden">45:00</span>
+    <span id="timer" class="hidden">60:00</span>
     <button class="link" id="adminToggle" type="button">لوحة المشرف</button>
   </div>
 </header>
@@ -106,7 +106,7 @@ th,td{border-bottom:1px solid var(--line);padding:10px;text-align:right}
   <section id="login" class="panel login">
     <div class="hero">
       <h1>تحدي مديري الحسابات</h1>
-      <div class="facts"><div><b>36</b>سؤالاً</div><div><b>45</b>دقيقة</div><div><b>60</b>للنجاح من 100</div></div>
+      <div class="facts"><div><b>69</b>سؤالاً</div><div><b>60</b>دقيقة</div><div><b>60</b>للنجاح من 100</div></div>
     </div>
     <div class="form">
       <label class="field">البريد الإلكتروني<input id="email" type="email" placeholder="name@bosta.co" autocomplete="email"></label>
@@ -155,7 +155,7 @@ th,td{border-bottom:1px solid var(--line);padding:10px;text-align:right}
   </section>
 </main>
 <script>
-const SECONDS = 45 * 60, DRAFT = "bosta-am-draft";
+const SECONDS = 60 * 60, DRAFT = "bosta-am-draft-v3";
 const SECTIONS = [["mcq","اختيار من متعدد"],["tf","صح أو خطأ"],["essay","أسئلة مقالية"],["case","حالات عملية"]];
 const $ = (id) => document.getElementById(id);
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -221,10 +221,10 @@ function paintRoute() {
 function render() {
   const q = Q[S.i];
   $("qMeta").textContent = `السؤال ${S.i + 1} من ${Q.length}`;
-  $("qPts").textContent = q.pts === 2 ? "درجتان" : `${q.pts} درجات`;
+  $("qPts").textContent = q.pts === 1 ? "درجة واحدة" : `${q.pts} درجات`;
   $("qText").textContent = q.q;
   if (q.type === "open") {
-    $("qBody").innerHTML = `<textarea placeholder="اكتب إجابتك هنا" maxlength="3000" aria-label="إجابتك"></textarea><div class="count"></div>`;
+    $("qBody").innerHTML = `<textarea placeholder="اكتب إجابتك هنا" maxlength="700" aria-label="إجابتك"></textarea><div class="count"></div>`;
     const ta = $("qBody").querySelector("textarea"), count = $("qBody").querySelector(".count");
     ta.value = S.answers[q.key] || "";
     const words = () => count.textContent = `عدد الكلمات: ${ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0}`;
