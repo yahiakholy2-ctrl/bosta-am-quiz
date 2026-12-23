@@ -6,383 +6,725 @@
   <title>أكاديمية بوسطة — تحدي مديري الحسابات</title>
   <style>
     :root {
-      --bg: #f3f4f6; --card: #ffffff; --ink: #111827; --muted: #6b7280;
-      --red: #e11d2e; --red-dark: #9f1220; --soft: #fff1f2; --border: #e5e7eb;
-      --ok: #15803d; --ok-bg: #dcfce7; --bad: #b91c1c; --bad-bg: #fee2e2;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --ink: #111827;
+      --muted: #6b7280;
+      --red: #e11d2e;
+      --red-dark: #9f1220;
+      --soft: #fff1f2;
+      --border: #e5e7eb;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --bad: #b91c1c;
+      --bad-bg: #fee2e2;
     }
+
     * { box-sizing: border-box; }
+
     body {
-      margin: 0; font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-      background: radial-gradient(circle at top, #ffe4e6 0%, var(--bg) 45%);
-      color: var(--ink); line-height: 1.65;
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
     }
-    .topbar {
-      position: sticky; top: 0; z-index: 60;
-      background: rgba(17,24,39,.95); backdrop-filter: blur(8px); color: #fff;
-    }
-    .topbar-inner {
-      max-width: 980px; margin: 0 auto; padding: 10px 16px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-    }
-    .brand-mini { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 14px; }
-    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--red); }
-    .chip { background: rgba(255,255,255,.14); padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; }
-    .progress-track { height: 5px; background: rgba(255,255,255,.15); }
-    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--red), #fb7185); transition: width .3s; }
 
-    .wrap { max-width: 980px; margin: 22px auto 80px; padding: 0 16px; }
-    .hero {
-      background: linear-gradient(135deg, #111827 0%, #2c0f16 100%);
-      color: #fff; border-radius: 22px; padding: 32px 24px; text-align: center;
-      box-shadow: 0 18px 40px rgba(17,24,39,.18);
+    header {
+      background: #111827;
+      color: #fff;
+      padding: 14px 24px;
+      border-bottom: 4px solid var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    .logo-img { height: 54px; object-fit: contain; background: #fff; padding: 6px 14px; border-radius: 12px; }
-    .hero h1 { margin: 16px 0 8px; font-size: 28px; }
-    .hero p { margin: 0 auto 20px; max-width: 650px; color: #e5e7eb; }
 
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 18px; padding: 22px; margin-top: 18px;
-      box-shadow: 0 6px 20px rgba(0,0,0,.04);
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
     }
-    .card-head {
-      display: flex; align-items: center; justify-content: space-between;
-      border-bottom: 2px solid var(--soft); padding-bottom: 10px; margin-bottom: 16px;
-    }
-    .card-head h2 { margin: 0; font-size: 19px; color: var(--red-dark); }
-    .q-pts { color: var(--muted); font-size: 12px; background: #f3f4f6; padding: 3px 9px; border-radius: 999px; font-weight: 700; }
 
-    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
-    input, textarea {
-      width: 100%; padding: 12px 14px; border: 1.5px solid var(--border);
-      border-radius: 12px; font-family: inherit; font-size: 14px; background: #fff;
+    .brand img {
+      height: 32px;
+      width: auto;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 6px;
+      padding: 2px 6px;
     }
-    input:focus, textarea:focus { outline: none; border-color: var(--red); }
-    textarea { min-height: 104px; resize: vertical; }
 
-    .q-item { padding: 18px 0; border-bottom: 1px dashed var(--border); }
-    .q-item:last-child { border-bottom: none; }
-    .q-top { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 12px; font-weight: 800; }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--red);
+      display: inline-block;
+    }
 
-    .options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
-    .opt-card {
-      display: flex; align-items: center; gap: 10px; padding: 13px 14px;
-      border: 1.5px solid var(--border); border-radius: 14px; background: #fafafa;
-      cursor: pointer; transition: .15s; user-select: none;
+    .topbar-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 14px;
     }
-    .opt-card:hover { border-color: #fda4af; background: var(--soft); }
-    .opt-card input { display: none; }
-    .opt-key {
-      min-width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center;
-      background: #e5e7eb; color: #111827; font-weight: 800; font-size: 13px; flex-shrink: 0;
+
+    .pill {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 600;
     }
-    .opt-card.selected { border-color: var(--red); background: #fff1f2; }
-    .opt-card.selected .opt-key { background: var(--red); color: #fff; }
 
     .btn {
-      border: none; border-radius: 12px; padding: 13px 24px;
-      font-size: 15px; font-weight: 800; cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s ease;
     }
-    .btn-red { background: var(--red); color: #fff; }
-    .btn-gray { background: #e5e7eb; color: #111827; }
 
-    .after-submit { display: none; }
-    .fb { margin-top: 10px; padding: 10px 13px; border-radius: 12px; font-size: 13px; font-weight: 700; }
-    .fb-ok { background: var(--ok-bg); color: var(--ok); }
-    .fb-bad { background: var(--bad-bg); color: var(--bad); }
-    .model { margin-top: 8px; padding: 12px 14px; border-radius: 12px; background: #f8fafc; border: 1px solid #cbd5e1; font-size: 13.5px; }
+    .btn-primary { background: var(--red); color: #fff; }
+    .btn-primary:hover { background: var(--red-dark); }
+    .btn-secondary { background: #e5e7eb; color: #111827; }
+    .btn-secondary:hover { background: #d1d5db; }
+    .btn-light { background: #fff; color: #111827; }
+    .btn-sm { padding: 6px 12px; font-size: 13px; border-radius: 8px; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    .result { display: none; margin-top: 22px; padding: 28px; border-radius: 20px; text-align: center; border: 2px solid transparent; }
-    .pass { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
-    .fail { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
-    .hidden { display: none; }
+    .container {
+      max-width: 920px;
+      margin: 28px auto;
+      padding: 0 16px 48px;
+      display: grid;
+      gap: 20px;
+    }
 
-    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
-    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: right; }
-    th { background: #f9fafb; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
+    }
+
+    .hidden { display: none !important; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 15px;
+      font-family: inherit;
+      background: #fff;
+    }
+
+    textarea { min-height: 110px; resize: vertical; }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .q-title {
+      font-size: 19px;
+      font-weight: 700;
+      margin: 0 0 14px;
+    }
+
+    .options { display: grid; gap: 10px; }
+
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      background: #fafafa;
+    }
+
+    .option input { width: auto; margin: 0; }
+
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .badge-ok { background: var(--ok-bg); color: var(--ok); }
+    .badge-bad { background: var(--bad-bg); color: var(--bad); }
+
+    .summary-boxes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      background: #f9fafb;
+    }
+
+    .box .num { font-size: 24px; font-weight: 800; color: var(--red-dark); }
+    .box .lbl { font-size: 13px; color: var(--muted); }
+
+    .feedback-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 10px;
+      background: #fafafa;
+    }
+
+    .lock-banner {
+      text-align: center;
+      padding: 20px 10px;
+    }
+
+    .lock-banner h2 { color: var(--red-dark); margin: 0 0 8px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 14px;
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 8px;
+      text-align: right;
+    }
+
+    th { background: #f9fafb; font-weight: 700; }
+
+    .err {
+      color: var(--bad);
+      background: var(--bad-bg);
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: 600;
+    }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand-mini"><span class="dot"></span> أكاديمية بوسطة</div>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-        <span class="chip" id="answeredChip">المحلول: 0 / 30</span>
-        <span class="chip" id="timerChip">الوقت: 45:00</span>
-        <button type="button" class="btn btn-gray" style="padding:6px 12px;font-size:12px;" id="adminOpenBtn">لوحة المشرف</button>
-      </div>
+  <header>
+    <div class="brand">
+      <img src="/bosta-logo.png" alt="بوسطة" onerror="this.style.display='none'" />
+      <span class="dot"></span>
+      <span>أكاديمية بوسطة</span>
     </div>
-    <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+    <div class="topbar-meta">
+      <span class="pill" id="progressPill">المحلول: 0 / 0</span>
+      <span class="pill" id="timerPill">الوقت: 45:00</span>
+      <button class="btn btn-light btn-sm" id="toggleAdminBtn" type="button">لوحة المشرف</button>
+    </div>
   </header>
 
-  <main class="wrap">
-    <section class="hero" id="heroSection">
-      <img class="logo-img" src="/bosta-logo.png" alt="Bosta Logo" onerror="this.style.display='none'" />
-      <h1>أكاديمية بوسطة — تحدي مديري الحسابات</h1>
-      <p>سجّل بإيميلك والوظيفة وابدأ الاختبار. الإجابات النموذجية لا تظهر إلا بعد التسليم.</p>
-      <button type="button" class="btn btn-red" id="startBtn">ابدأ التحدي الآن</button>
+  <main class="container">
+    <!-- شاشة القفل (تظهر فقط عند إعادة الدخول بإيميل مقفول، وليس في نفس جلسة التسليم) -->
+    <section class="card hidden" id="lockedCard">
+      <div class="lock-banner">
+        <h2>تم تسجيل دخولك للاختبار مسبقاً</h2>
+        <p>لا يُسمح بإعادة الاختبار إلا بعد موافقة المشرف وفك القفل لهذا البريد الإلكتروني.</p>
+        <button class="btn btn-secondary" id="backToLoginBtn" type="button">العودة لشاشة الدخول</button>
+      </div>
     </section>
 
-    <div id="lockedBox" class="card hidden" style="text-align:center;">
-      <h2 style="color:var(--red-dark);border:none;">تم تسجيل دخولك للاختبار مسبقاً</h2>
-      <p>لا يُسمح بإعادة الاختبار إلا بعد موافقة المشرف وفك القفل لهذا البريد الإلكتروني.</p>
-    </div>
-
-    <div id="quizApp" class="hidden">
-      <div class="card">
-        <div class="card-head"><h2>بيانات المتقدم</h2></div>
-        <div class="grid2">
-          <input type="email" id="emailInput" placeholder="البريد الإلكتروني" required />
-          <input type="text" id="roleInput" placeholder="الوظيفة" required />
+    <!-- شاشة الدخول -->
+    <section class="card" id="loginCard">
+      <h1 style="margin-top:0;">اختبار تقييم مديري الحسابات (Account Managers)</h1>
+      <p style="color:var(--muted);">
+        أدخل بريدك الإلكتروني والمسمى الوظيفي لبدء الاختبار. درجة النجاح <strong>60 من 100</strong>، وستظهر نتيجتك وتفاصيل التصحيح فوراً بعد التسليم.
+      </p>
+      <div class="grid-2">
+        <div>
+          <label for="emailInput">البريد الإلكتروني</label>
+          <input id="emailInput" type="email" placeholder="name@bosta.co" required />
+        </div>
+        <div>
+          <label for="roleInput">المسمى الوظيفي</label>
+          <input id="roleInput" type="text" value="Account Manager" />
         </div>
       </div>
-
-      <form id="quizForm">
-        <div class="card" id="mcqBox"><div class="card-head"><h2>الجزء الأول: اختيار من متعدد</h2><span class="q-pts">40 درجة</span></div></div>
-        <div class="card" id="tfBox"><div class="card-head"><h2>الجزء الثاني: صح أو خطأ</h2><span class="q-pts">20 درجة</span></div></div>
-        <div class="card" id="essayBox"><div class="card-head"><h2>الجزء الثالث: أسئلة مقالية</h2><span class="q-pts">20 درجة</span></div></div>
-        <div class="card" id="caseBox"><div class="card-head"><h2>الجزء الرابع: حالات عملية</h2><span class="q-pts">20 درجة</span></div></div>
-
-        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;">
-          <button type="submit" class="btn btn-red" id="submitBtn">تسليم وتصحيح الاختبار</button>
-          <button type="button" class="btn btn-gray after-submit" onclick="window.print()">طباعة النتيجة / PDF</button>
-        </div>
-      </form>
-
-      <section class="result" id="resultBox">
-        <h2 id="resTitle" style="margin:0 0 8px;"></h2>
-        <div id="resScore" style="font-size:36px;font-weight:900;"></div>
-        <p id="resDetail" style="margin:8px 0 0;font-weight:700;"></p>
-      </section>
-    </div>
-
-    <section class="card hidden" id="adminPanel">
-      <div class="card-head"><h2>لوحة المشرف — النتائج وإدارة الإعادة</h2></div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <input type="password" id="adminPinInput" placeholder="رمز المشرف" style="max-width:240px;" />
-        <button type="button" class="btn btn-red" id="loadResultsBtn">عرض النتائج</button>
+      <div class="nav-row">
+        <button class="btn btn-primary" id="startBtn" type="button">بدء الاختبار</button>
       </div>
-      <div id="adminTableWrap"></div>
+      <div class="err hidden" id="loginError"></div>
+    </section>
+
+    <!-- شاشة الأسئلة -->
+    <section class="card hidden" id="quizCard">
+      <div class="q-meta">
+        <span id="qCounter">السؤال 1 من 1</span>
+        <span id="qPts">10 درجات</span>
+      </div>
+      <h2 class="q-title" id="qText"></h2>
+      <div id="qBody"></div>
+      <div class="nav-row">
+        <button class="btn btn-secondary" id="prevBtn" type="button">السابق</button>
+        <div style="display:flex; gap:10px;">
+          <button class="btn btn-secondary" id="nextBtn" type="button">التالي</button>
+          <button class="btn btn-primary" id="submitBtn" type="button">تسليم الاختبار</button>
+        </div>
+      </div>
+      <div class="err hidden" id="quizError"></div>
+    </section>
+
+    <!-- شاشة النتيجة الفورية للمتدرب -->
+    <section class="card hidden" id="resultCard">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h2 style="margin:0;">نتيجة الاختبار الفورية</h2>
+        <span class="badge" id="resultBadge">---</span>
+      </div>
+      <p id="resultMeta" style="color:var(--muted); margin:6px 0 0;"></p>
+
+      <div class="summary-boxes">
+        <div class="box"><div class="num" id="mcqOut">0</div><div class="lbl">اختيار من متعدد</div></div>
+        <div class="box"><div class="num" id="tfOut">0</div><div class="lbl">صح وخطأ</div></div>
+        <div class="box"><div class="num" id="openOut">0</div><div class="lbl">الأسئلة المقالية</div></div>
+        <div class="box"><div class="num" id="totalOut">0 / 100</div><div class="lbl">الإجمالي</div></div>
+      </div>
+
+      <div id="openFeedbackList"></div>
+    </section>
+
+    <!-- لوحة المشرف -->
+    <section class="card hidden" id="adminCard">
+      <h2 style="margin-top:0;">لوحة المشرف — النتائج وإدارة الإعادة</h2>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+        <input id="adminPinInput" type="password" placeholder="أدخل رمز المشرف (ADMIN_PIN)" style="max-width:280px;" />
+        <button class="btn btn-primary" id="loadResultsBtn" type="button">عرض النتائج</button>
+      </div>
+      <div class="err hidden" id="adminError"></div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>البريد</th>
+              <th>الوظيفة</th>
+              <th>الدرجة</th>
+              <th>الحالة</th>
+              <th>الإعادة</th>
+              <th>إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody"></tbody>
+        </table>
+      </div>
     </section>
   </main>
 
   <script>
-    const KEYS_AR = ["أ", "ب", "ج", "د"];
-    const MCQ = [
-      { id:1, q:"الفرق الأساسي بين الأكونت مانجر والسيلز هو:", opts:["السيلز يتابع المرتجعات","السيلز يركز على الجذب قبل التعاقد والأكونت مانجر على الاحتفاظ والتنمية بعد التعاقد","السيلز يغلق التذاكر","لا يوجد فرق"], ans:1, pts:2 },
-      { id:2, q:"أسلوب الأكونت مانجر مقارنة بالدعم هو:", opts:["رد فعل فقط","شراكة ومبادرة مستمرة","تواصل مع المندوبين فقط","إدارة المخازن"], ans:1, pts:2 },
-      { id:3, q:"القاعدة الذهبية في Hub وAssigned Hub:", opts:["دائماً نفس الفرع","ليس شرطاً تطابقهما ويجب مراجعة العنوان بدقة","تغيير الفرع تلقائياً","تجاهل العنوان"], ans:1, pts:2 },
-      { id:4, q:"عند فحص Order History / Scans الأصح هو:", opts:["قراءة آخر Scan فقط","مراجعة الخريطة الزمنية الكاملة","سؤال المندوب شفهياً فقط","إغلاق التذكرة فوراً"], ans:1, pts:2 },
-      { id:5, q:"عند رفض العميل (Customer Refusal) نبدأ بـ:", opts:["تصديق الإدخال فوراً","مراجعة بيانات التحقق وقنوات التواصل","طلب تعويض فوراً","إلغاء الأوردر"], ans:1, pts:2 },
-      { id:6, q:"في Call Logs الأهم للرد على ادعاء عدم التواصل:", opts:["عدد الرنات فقط","مدة المكالمة وحالتها للتأكد من تواصل فعلي","اسم الفرع","تاريخ الإنشاء"], ans:1, pts:2 },
-      { id:7, q:"الفرق بين Item Value وCOD:", opts:["لا فرق","Item Value قيمة المنتج للتأمين وCOD مبلغ التحصيل عند الاستلام","COD سعر الشحن","Item Value ضريبة"], ans:1, pts:2 },
-      { id:8, q:"النقل بين مراكز الفرز وفروع المحافظات هو:", opts:["First Mile","Middle Mile","Last Mile","Merchant"], ans:1, pts:2 },
-      { id:9, q:"تنبيه Dropped DSR في Smileys يُعد:", opts:["حكماً نهائياً","نقطة بداية للتحليل ومراجعة العينة","إيقافاً تلقائياً","فاتورة"], ans:1, pts:2 },
-      { id:10, q:"الفرق بين First response due وE2E SLA Date:", opts:["متطابقان","الأول أقصى موعد لأول رد والثاني موعد التسليم الملتزم به","كلاهما للمرتجع","يحدده التاجر"], ans:1, pts:2 },
-      { id:11, q:"في «شحنة خرجت بدون محاولة» نبدأ في Bosta Admin بـ:", opts:["مراجعة الحالة والمحاولات في البحث / OFD","تعديل السعر","إغلاق التذكرة","جرد شهري"], ans:0, pts:2 },
-      { id:12, q:"تسعير EGY-2A للتسليم من الباب للباب في القاهرة والجيزة (قبل الضريبة):", opts:["71 جنيه","82 جنيه","89 جنيه","95 جنيه"], ans:1, pts:2 },
-      { id:13, q:"رسوم COD الإضافية تطبق على المبالغ التي تتجاوز:", opts:["1,000 جنيه","2,000 جنيه","5,000 جنيه","30,000 جنيه"], ans:1, pts:2 },
-      { id:14, q:"تكلفة Allow-to-open في جميع المناطق:", opts:["5 جنيه","7 جنيه","13 جنيه","20 جنيه"], ans:1, pts:2 },
-      { id:15, q:"الحد الأقصى للتحصيل (COD) للشحنة الواحدة:", opts:["15,000","25,000","30,000","50,000"], ans:2, pts:2 },
-      { id:16, q:"بدون تأمين، أقصى تعويض عن الفقد أو التلف:", opts:["5,000","7,000","15,000","25,000"], ans:1, pts:2 },
-      { id:17, q:"من الشهر الثاني، لو DSR ≤ 65% تعدّل المحاولات إلى:", opts:["1","2","3","4"], ans:1, pts:2 },
-      { id:18, q:"طلبات الفولفيلمنت المسجلة قبل 5:00 مساءً:", opts:["تُشحن في نفس اليوم","بعد 48 ساعة","تُرحّل للجرد","تُرفض"], ans:0, pts:2 },
-      { id:19, q:"أكبر فخ يضيع وقت الأكونت مانجر:", opts:["التوثيق","الغرق في مشكلة واحدة وتجاهل باقي المحفظة","المراجعة الصباحية","المبادرة"], ans:1, pts:2 },
-      { id:20, q:"التوازن الصحيح في عقلية الأكونت مانجر:", opts:["محامي للعميل ضد الشركة","موظف أعذار","شفافية وبديل عملي دون تحيز أعمى أو أعذار","تجاهل الشكاوى"], ans:2, pts:2 }
-    ];
-    const TF = [
-      { id:1, q:"أسعار EGY-2A تشمل 14% ضريبة القيمة المضافة.", ans:false, pts:2 },
-      { id:2, q:"مقارنة الفترات في Smileys تتطلب تساوي وتغطية الأيام الفعلية.", ans:true, pts:2 },
-      { id:3, q:"تحذير Low DSR يعني تلقائياً خطأ العميل في الأوردر الحالي.", ans:false, pts:2 },
-      { id:4, q:"في المرتجع لا نحتاج مراجعة Proof of Return إذا ظهرت آخر Scan.", ans:false, pts:2 },
-      { id:5, q:"تأكيد نطاق العرض في Freshdesk ضروري قبل نفي وجود تذكرة.", ans:true, pts:2 },
-      { id:6, q:"أكثر من فلاير يتطلب White Bag ويُحتسب كشحنة منفصلة.", ans:true, pts:2 },
-      { id:7, q:"الجرد الشامل Wall-to-Wall يتم أسبوعياً.", ans:false, pts:2 },
-      { id:8, q:"الحسابات الصغيرة لا تحتاج متابعة استباقية أو اقتراحات نمو.", ans:false, pts:2 },
-      { id:9, q:"توثيق الاتفاقات يمنع فخ الوعود العائمة.", ans:true, pts:2 },
-      { id:10, q:"قول «هسأل وأرجعلك» يضعف الاحترام المهني.", ans:false, pts:2 }
-    ];
-    const OPEN = [
-      { kind:"essay", id:1, pts:5, q:"اشرح أدوار الأكونت مانجر الأربعة وفرقها عن السيلز والدعم.", model:"بناء العلاقات، صوت العميل، مستشار نمو، وتنسيق التوقعات؛ يختلف عن السيلز (الجذب قبل التعاقد) والدعم (رد الفعل وإغلاق البلاغ)." },
-      { kind:"essay", id:2, pts:5, q:"وضح ربط Smileys وFreshdesk وBosta Admin عند تراجع حجم الشحنات المستلمة.", model:"مقارنة Created vs Picked up وDelivery State مع Pickup Requests في Smileys ثم مراجعة تذاكر الاستلام في Freshdesk وجدولة الاستلامات." },
-      { kind:"essay", id:3, pts:5, q:"اذكر 3 ركائز لنجاح الأكونت مانجر مع مثال عملي.", model:"العلاقات، إدارة الوقت، وإتقان البورتفوليو؛ مثال: روتين صباحي لـ Smileys ثم وقت محدد لـ Freshdesk لتجنب الغرق في مشكلة واحدة." },
-      { kind:"essay", id:4, pts:5, q:"متى وكيف تستخدم الزيارات الميدانية وفرص النمو (Underserved zones / VAS)؟", model:"الزيارات لتعزيز الثقة وفهم المخازن، وفرص النمو لتوسيع المناطق ضعيفة التمثيل واقتراح خدمات مثل Allow-to-open وFulfillment." },
-      { kind:"case", id:1, pts:10, q:"حالة 1: تاجر غاضب من رفض شحنة وتأخر تحصيل. اكتب خطواتك (احتواء، فحص الأنظمة، رد شفاف).", model:"احتواء بدون مقاطعة، فحص Scans وValidation وCall Logs وFreshdesk، ثم تحديث صادق بدون وعود عائمة." },
-      { kind:"case", id:2, pts:10, q:"حالة 2: محفظة مزدحمة وتاجر صغير يكثر الاتصال. كيف تقسّم وقتك وتقترح عليه نمواً؟", model:"ترتيب الأولويات بجدول واضح، تفهم قلق التاجر الصغير، متابعة موثقة، واقتراح خطوة نمو مناسبة." }
+    const PASS_SCORE = 60;
+    const TOTAL_SECONDS = 45 * 60;
+
+    // عدّل الأسئلة حسب منهجك مع الحفاظ على مجموع الدرجات = 100
+    const QUESTIONS = [
+      {
+        id: "mcq1", type: "mcq", pts: 15,
+        question: "ما أول خطوة احترافية عند تأخر شحنة VIP لتاجر رئيسي؟",
+        options: ["تجاهل الرسالة حتى التحديث القادم", "التحقق من حالة التشغيل وإبلاغ التاجر بخطة ووقت بديل واضح", "إلغاء الشحنة تلقائياً"],
+        answer: 1
+      },
+      {
+        id: "mcq2", type: "mcq", pts: 15,
+        question: "أي مؤشر يعكس صحة العلاقة مع العميل على المدى الطويل؟",
+        options: ["عدد المكالمات اليومية فقط", "معدل التسليم في الموعد (SLA) ونسبة الاحتفاظ", "حجم الصندوق الخارجي"],
+        answer: 1
+      },
+      {
+        id: "tf1", type: "tf", pts: 15,
+        question: "من الأفضل إخفاء سبب فشل التسليم عن التاجر لتجنب القلق.",
+        answer: false
+      },
+      {
+        id: "tf2", type: "tf", pts: 15,
+        question: "توثيق وعود التصعيد مع العمليات يحمي الحساب ويُسرّع الحل.",
+        answer: true
+      },
+      {
+        id: "open1", type: "open", pts: 20,
+        question: "حالة دراسية: اشتكى تاجر من ارتفاع مرتجعات COD في محافظة معينة. كيف تحلل المشكلة وتعرض خطة علاج؟",
+        modelAnswer: "مراجعة بيانات المرتجعات وسبب الرفض، التنسيق مع العمليات والتحصيل، مراجعة جودة التغليف ووصف المنتج، ومتابعة أسبوعية."
+      },
+      {
+        id: "open2", type: "open", pts: 20,
+        question: "كيف تتعامل مع طلب خصم كبير من عميل متعثر في السداد؟",
+        modelAnswer: "ربط أي تسوية بجدولة المستحقات والسياسة المالية المعتمدة، وحماية هامش الربح دون وعود شفوية غير موثقة."
+      }
     ];
 
-    let secondsLeft = 45 * 60, timerInterval = null, submitted = false;
+    const state = {
+      email: "",
+      role: "Account Manager",
+      index: 0,
+      answers: {},
+      remaining: TOTAL_SECONDS,
+      timerId: null,
+      submitted: false
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function computePassed(total, sheetPassed) {
+      const numTotal = Number(total) || 0;
+      const sheetFlag = sheetPassed === true || sheetPassed === "Yes" || sheetPassed === "نعم";
+      // لا نعتبر المتقدم ناجحاً أبداً إذا قل المجموع عن درجة النجاح
+      return numTotal >= PASS_SCORE && (sheetPassed === undefined ? true : sheetFlag);
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function updateProgressPill() {
+      const answered = QUESTIONS.filter((q) => {
+        const v = state.answers[q.id];
+        if (q.type === "open") return typeof v === "string" && v.trim().length > 0;
+        return v !== undefined && v !== null;
+      }).length;
+      $("progressPill").textContent = `المحلول: ${answered} / ${QUESTIONS.length}`;
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[state.index];
+      $("qCounter").textContent = `السؤال ${state.index + 1} من ${QUESTIONS.length}`;
+      $("qPts").textContent = `${q.pts} درجات`;
+      $("qText").textContent = q.question;
+
+      const body = $("qBody");
+      body.innerHTML = "";
+
+      if (q.type === "mcq") {
+        const wrap = document.createElement("div");
+        wrap.className = "options";
+        q.options.forEach((opt, i) => {
+          const lbl = document.createElement("label");
+          lbl.className = "option";
+          const inp = document.createElement("input");
+          inp.type = "radio";
+          inp.name = q.id;
+          inp.checked = state.answers[q.id] === i;
+          inp.addEventListener("change", () => {
+            state.answers[q.id] = i;
+            updateProgressPill();
+          });
+          lbl.append(inp, document.createTextNode(opt));
+          wrap.appendChild(lbl);
+        });
+        body.appendChild(wrap);
+      } else if (q.type === "tf") {
+        const wrap = document.createElement("div");
+        wrap.className = "options";
+        [
+          { label: "صح", val: true },
+          { label: "خطأ", val: false }
+        ].forEach((item) => {
+          const lbl = document.createElement("label");
+          lbl.className = "option";
+          const inp = document.createElement("input");
+          inp.type = "radio";
+          inp.name = q.id;
+          inp.checked = state.answers[q.id] === item.val;
+          inp.addEventListener("change", () => {
+            state.answers[q.id] = item.val;
+            updateProgressPill();
+          });
+          lbl.append(inp, document.createTextNode(item.label));
+          wrap.appendChild(lbl);
+        });
+        body.appendChild(wrap);
+      } else {
+        const ta = document.createElement("textarea");
+        ta.placeholder = "اكتب إجابتك العملية هنا...";
+        ta.value = state.answers[q.id] || "";
+        ta.addEventListener("input", () => {
+          state.answers[q.id] = ta.value;
+          updateProgressPill();
+        });
+        body.appendChild(ta);
+      }
+
+      $("prevBtn").disabled = state.index === 0;
+      $("nextBtn").classList.toggle("hidden", state.index === QUESTIONS.length - 1);
+      $("submitBtn").classList.toggle("hidden", state.index !== QUESTIONS.length - 1);
+      updateProgressPill();
+    }
 
     function startTimer() {
-      const chip = document.getElementById("timerChip");
-      timerInterval = setInterval(() => {
-        if (submitted) return clearInterval(timerInterval);
-        secondsLeft--;
-        const m = String(Math.floor(Math.max(0, secondsLeft) / 60)).padStart(2, "0");
-        const s = String(Math.max(0, secondsLeft) % 60).padStart(2, "0");
-        chip.textContent = `الوقت: ${m}:${s}`;
-        if (secondsLeft <= 0) document.getElementById("quizForm").requestSubmit();
+      clearInterval(state.timerId);
+      $("timerPill").textContent = `الوقت: ${formatTime(state.remaining)}`;
+      state.timerId = setInterval(() => {
+        state.remaining -= 1;
+        $("timerPill").textContent = `الوقت: ${formatTime(Math.max(0, state.remaining))}`;
+        if (state.remaining <= 0) {
+          clearInterval(state.timerId);
+          submitQuiz(true);
+        }
       }, 1000);
     }
 
-    document.getElementById("startBtn").onclick = () => {
-      document.getElementById("heroSection").classList.add("hidden");
-      document.getElementById("quizApp").classList.remove("hidden");
-      startTimer();
-    };
-
-    const mcqBox = document.getElementById("mcqBox");
-    MCQ.forEach(item => {
-      const d = document.createElement("div");
-      d.className = "q-item";
-      d.innerHTML =
-        `<div class="q-top"><span>${item.id}. ${item.q}</span><span class="q-pts">${item.pts} درجات</span></div>` +
-        `<div class="options-grid">` +
-        item.opts.map((o, i) => `
-          <label class="opt-card" data-group="m_${item.id}">
-            <input type="radio" name="m_${item.id}" value="${i}" required />
-            <span class="opt-key">${KEYS_AR[i]}</span><span>${o}</span>
-          </label>`).join("") +
-        `</div><div class="fb after-submit" id="fb_m_${item.id}"></div>`;
-      mcqBox.appendChild(d);
-    });
-
-    const tfBox = document.getElementById("tfBox");
-    TF.forEach(item => {
-      const d = document.createElement("div");
-      d.className = "q-item";
-      d.innerHTML =
-        `<div class="q-top"><span>${item.id}. ${item.q}</span><span class="q-pts">${item.pts} درجات</span></div>` +
-        `<div class="options-grid">` +
-        `<label class="opt-card" data-group="t_${item.id}"><input type="radio" name="t_${item.id}" value="true" required /><span class="opt-key">✓</span><span>صح</span></label>` +
-        `<label class="opt-card" data-group="t_${item.id}"><input type="radio" name="t_${item.id}" value="false" required /><span class="opt-key">✕</span><span>خطأ</span></label>` +
-        `</div><div class="fb after-submit" id="fb_t_${item.id}"></div>`;
-      tfBox.appendChild(d);
-    });
-
-    const essayBox = document.getElementById("essayBox");
-    const caseBox = document.getElementById("caseBox");
-    OPEN.forEach(item => {
-      const d = document.createElement("div");
-      d.className = "q-item";
-      d.innerHTML =
-        `<div class="q-top"><span>${item.id}. ${item.q}</span><span class="q-pts">${item.pts} درجات</span></div>` +
-        `<textarea id="o_${item.kind}_${item.id}" placeholder="اكتب إجابتك بأسلوبك..."></textarea>` +
-        `<div class="fb after-submit" id="fb_o_${item.kind}_${item.id}"></div>` +
-        `<div class="model after-submit"><strong>نموذج استرشادي:</strong> ${item.model}</div>`;
-      (item.kind === "essay" ? essayBox : caseBox).appendChild(d);
-    });
-
-    document.getElementById("quizForm").addEventListener("change", e => {
-      if (e.target.type === "radio") {
-        document.querySelectorAll(`.opt-card[data-group="${e.target.name}"]`).forEach(c => c.classList.remove("selected"));
-        e.target.closest(".opt-card")?.classList.add("selected");
-        const answered = document.querySelectorAll('input[type="radio"]:checked').length;
-        document.getElementById("answeredChip").textContent = `المحلول: ${answered} / 30`;
-        document.getElementById("progressBar").style.width = `${Math.round((answered / 30) * 100)}%`;
-      }
-    });
-
-    async function gradeSemantic(item, answer) {
-      const res = await fetch("/api/grade", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: item.q, modelAnswer: item.model, traineeAnswer: answer, maxPts: item.pts })
-      });
-      if (!res.ok) throw new Error("grade failed");
-      return await res.json();
-    }
-
-    document.getElementById("quizForm").addEventListener("submit", async e => {
-      e.preventDefault();
-      if (submitted) return;
-      const email = document.getElementById("emailInput").value.trim().toLowerCase();
-      const role = document.getElementById("roleInput").value.trim();
-
-      const lockCheck = await fetch(`/api/results?email=${encodeURIComponent(email)}`).then(r => r.ok ? r.json() : null).catch(() => null);
-      if (lockCheck && lockCheck.locked) {
-        document.getElementById("quizApp").classList.add("hidden");
-        document.getElementById("lockedBox").classList.remove("hidden");
+    async function startQuiz() {
+      $("loginError").classList.add("hidden");
+      const email = $("emailInput").value.trim().toLowerCase();
+      const role = $("roleInput").value.trim() || "Account Manager";
+      if (!email || !email.includes("@")) {
+        $("loginError").textContent = "يرجى إدخال بريد إلكتروني صحيح.";
+        $("loginError").classList.remove("hidden");
         return;
       }
 
-      submitted = true;
-      clearInterval(timerInterval);
-      const btn = document.getElementById("submitBtn");
-      btn.disabled = true; btn.textContent = "جاري التصحيح...";
+      $("startBtn").disabled = true;
+      try {
+        const res = await fetch(`/api/results?email=${encodeURIComponent(email)}`);
+        const data = await res.json();
+        if (data && data.locked) {
+          $("loginCard").classList.add("hidden");
+          $("lockedCard").classList.remove("hidden");
+          return;
+        }
+
+        state.email = email;
+        state.role = role;
+        state.index = 0;
+        state.answers = {};
+        state.remaining = TOTAL_SECONDS;
+        state.submitted = false;
+
+        $("loginCard").classList.add("hidden");
+        $("resultCard").classList.add("hidden");
+        $("quizCard").classList.remove("hidden");
+        renderQuestion();
+        startTimer();
+      } catch {
+        $("loginError").textContent = "تعذر التحقق من حالة الحساب، حاول مرة أخرى.";
+        $("loginError").classList.remove("hidden");
+      } finally {
+        $("startBtn").disabled = false;
+      }
+    }
+
+    async function gradeOpenQuestion(q, traineeAnswer) {
+      try {
+        const res = await fetch("/api/grade", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            question: q.question,
+            modelAnswer: q.modelAnswer,
+            traineeAnswer,
+            maxPts: q.pts
+          })
+        });
+        if (!res.ok) return { score: 0, comment: "تعذر التصحيح التلقائي لهذا السؤال." };
+        const data = await res.json();
+        return {
+          score: Math.max(0, Math.min(q.pts, Number(data.score) || 0)),
+          comment: data.comment || "تم التقييم."
+        };
+      } catch {
+        return { score: 0, comment: "تعذر الاتصال بخدمة التصحيح." };
+      }
+    }
+
+    async function submitQuiz(auto = false) {
+      if (state.submitted) return;
+      state.submitted = true;
+      clearInterval(state.timerId);
+
+      $("submitBtn").disabled = true;
+      $("quizError").classList.add("hidden");
+      if (!auto) $("submitBtn").textContent = "جاري التصحيح...";
 
       let mcqScore = 0;
-      MCQ.forEach(item => {
-        const chosen = document.querySelector(`input[name="m_${item.id}"]:checked`);
-        const fb = document.getElementById(`fb_m_${item.id}`);
-        if (chosen && Number(chosen.value) === item.ans) { mcqScore += item.pts; fb.className = "fb fb-ok"; fb.textContent = "صحيح ✓"; }
-        else { fb.className = "fb fb-bad"; fb.textContent = `غير صحيح — الصحيح: (${KEYS_AR[item.ans]}) ${item.opts[item.ans]}`; }
-      });
-
       let tfScore = 0;
-      TF.forEach(item => {
-        const chosen = document.querySelector(`input[name="t_${item.id}"]:checked`);
-        const fb = document.getElementById(`fb_t_${item.id}`);
-        const val = chosen ? chosen.value === "true" : null;
-        if (val === item.ans) { tfScore += item.pts; fb.className = "fb fb-ok"; fb.textContent = "صحيح ✓"; }
-        else { fb.className = "fb fb-bad"; fb.textContent = `غير صحيح — الإجابة: ${item.ans ? "صح" : "خطأ"}`; }
-      });
-
       let openScore = 0;
-      for (const item of OPEN) {
-        const ans = document.getElementById(`o_${item.kind}_${item.id}`).value;
-        let r = { score: 0, comment: "تعذر التصحيح التلقائي حالياً." };
-        try { r = await gradeSemantic(item, ans); } catch {}
-        openScore += Number(r.score) || 0;
-        const fb = document.getElementById(`fb_o_${item.kind}_${item.id}`);
-        fb.className = "fb " + (r.score >= item.pts * 0.6 ? "fb-ok" : "fb-bad");
-        fb.textContent = `الدرجة: ${r.score} / ${item.pts} — ${r.comment}`;
+      const openFeedback = [];
+
+      for (const q of QUESTIONS) {
+        if (q.type === "mcq" && state.answers[q.id] === q.answer) {
+          mcqScore += q.pts;
+        } else if (q.type === "tf" && state.answers[q.id] === q.answer) {
+          tfScore += q.pts;
+        } else if (q.type === "open") {
+          const ans = (state.answers[q.id] || "").trim();
+          const graded = await gradeOpenQuestion(q, ans);
+          openScore += graded.score;
+          openFeedback.push({
+            question: q.question,
+            score: graded.score,
+            maxPts: q.pts,
+            comment: graded.comment
+          });
+        }
       }
 
-      document.querySelectorAll(".after-submit").forEach(el => el.style.display = "block");
       const total = mcqScore + tfScore + openScore;
-      const passed = total >= 75;
+      const passed = total >= PASS_SCORE;
 
-      await fetch("/api/results", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, role, mcqScore, tfScore, openScore, total, passed })
-      }).catch(() => {});
+      // حفظ النتيجة وقفل البريد في الشيت
+      try {
+        await fetch("/api/results", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: state.email,
+            role: state.role,
+            mcqScore,
+            tfScore,
+            openScore,
+            total,
+            passed
+          })
+        });
+      } catch {
+        $("quizError").textContent = "تم التصحيح محلياً ولكن حدث خطأ أثناء حفظ النتيجة.";
+        $("quizError").classList.remove("hidden");
+      }
 
-      const box = document.getElementById("resultBox");
-      box.style.display = "block";
-      box.className = "result " + (passed ? "pass" : "fail");
-      document.getElementById("resTitle").textContent = passed ? "ناجح — تم اعتماد النتيجة" : "يحتاج مراجعة — تم تسجيل النتيجة";
-      document.getElementById("resScore").textContent = `${total} / 100`;
-      document.getElementById("resDetail").textContent = `اختياري: ${mcqScore}/40 • صح/خطأ: ${tfScore}/20 • مقالي وحالات: ${openScore}/40`;
-      btn.textContent = "تم التسليم";
-    });
+      // عرض النتيجة الفورية للمتدرب قبل أي شاشة قفل
+      $("quizCard").classList.add("hidden");
+      $("resultCard").classList.remove("hidden");
 
-    document.getElementById("adminOpenBtn").onclick = () => document.getElementById("adminPanel").classList.toggle("hidden");
+      $("resultBadge").textContent = passed ? "ناجح" : "راسب";
+      $("resultBadge").className = `badge ${passed ? "badge-ok" : "badge-bad"}`;
+      $("resultMeta").textContent = `البريد: ${state.email} — الوظيفة: ${state.role} — حد النجاح: ${PASS_SCORE}/100`;
 
-    document.getElementById("loadResultsBtn").onclick = async () => {
-      const pin = document.getElementById("adminPinInput").value;
-      const res = await fetch(`/api/results?adminPin=${encodeURIComponent(pin)}`);
-      if (!res.ok) return alert("رمز غير صحيح");
-      const data = await res.json();
-      const rows = (data.records || []).map(r => `
-        <tr>
-          <td>${r.email}</td><td>${r.role}</td><td>${r.total}/100</td>
-          <td>${r.passed ? "ناجح" : "مراجعة"}</td><td>${r.locked ? "مقفول" : "مسموح"}</td>
-          <td><button onclick="unlockEmail('${r.email}','${pin}')">فك القفل</button></td>
-        </tr>`).join("");
-      document.getElementById("adminTableWrap").innerHTML =
-        `<table><thead><tr><th>البريد</th><th>الوظيفة</th><th>الدرجة</th><th>الحالة</th><th>الإعادة</th><th>إجراء</th></tr></thead><tbody>${rows}</tbody></table>`;
-    };
+      $("mcqOut").textContent = mcqScore;
+      $("tfOut").textContent = tfScore;
+      $("openOut").textContent = openScore;
+      $("totalOut").textContent = `${total} / 100`;
 
-    window.unlockEmail = async (email, pin) => {
-      await fetch("/api/results", {
+      const list = $("openFeedbackList");
+      list.innerHTML = openFeedback.map((item) => `
+        <div class="feedback-item">
+          <div style="font-weight:700;">${item.question}</div>
+          <div style="color:var(--muted); font-size:13px; margin:4px 0;">الدرجة: ${item.score} / ${item.maxPts}</div>
+          <div>${item.comment}</div>
+        </div>
+      `).join("");
+    }
+
+    async function loadAdminResults() {
+      $("adminError").classList.add("hidden");
+      const pin = $("adminPinInput").value.trim();
+      if (!pin) {
+        $("adminError").textContent = "أدخل رمز المشرف أولاً.";
+        $("adminError").classList.remove("hidden");
+        return;
+      }
+
+      try {
+        const res = await fetch(`/api/results?adminPin=${encodeURIComponent(pin)}`);
+        if (!res.ok) {
+          $("adminError").textContent = "رمز المشرف غير صحيح.";
+          $("adminError").classList.remove("hidden");
+          return;
+        }
+        const data = await res.json();
+        const records = data.records || [];
+        const tbody = $("adminTableBody");
+
+        tbody.innerHTML = records.map((r) => {
+          const isPassed = computePassed(r.total, r.passed);
+          const statusLabel = isPassed ? "ناجح" : "راسب";
+          const statusClass = isPassed ? "badge-ok" : "badge-bad";
+          const lockLabel = r.locked ? "مقفول" : "مفتوح";
+          return `
+            <tr>
+              <td>${r.email}</td>
+              <td>${r.role || "-"}</td>
+              <td>${r.total}/100</td>
+              <td><span class="badge ${statusClass}">${statusLabel}</span></td>
+              <td>${lockLabel}</td>
+              <td>
+                <button class="btn btn-secondary btn-sm" onclick="unlockEmail('${String(r.email).replace(/'/g, "")}')">فك القفل</button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      } catch {
+        $("adminError").textContent = "تعذر تحميل النتائج.";
+        $("adminError").classList.remove("hidden");
+      }
+    }
+
+    window.unlockEmail = async function (email) {
+      const pin = $("adminPinInput").value.trim();
+      if (!pin) return;
+      const res = await fetch("/api/results", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, adminPin: pin })
+        body: JSON.stringify({ adminPin: pin, email })
       });
-      document.getElementById("loadResultsBtn").click();
+      if (res.ok) loadAdminResults();
     };
+
+    $("startBtn").addEventListener("click", startQuiz);
+    $("prevBtn").addEventListener("click", () => {
+      if (state.index > 0) { state.index -= 1; renderQuestion(); }
+    });
+    $("nextBtn").addEventListener("click", () => {
+      if (state.index < QUESTIONS.length - 1) { state.index += 1; renderQuestion(); }
+    });
+    $("submitBtn").addEventListener("click", () => submitQuiz(false));
+    $("backToLoginBtn").addEventListener("click", () => {
+      $("lockedCard").classList.add("hidden");
+      $("loginCard").classList.remove("hidden");
+    });
+    $("toggleAdminBtn").addEventListener("click", () => {
+      $("adminCard").classList.toggle("hidden");
+    });
+    $("loadResultsBtn").addEventListener("click", loadAdminResults);
   </script>
 </body>
 </html>
