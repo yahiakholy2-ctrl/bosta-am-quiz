@@ -1,802 +1,335 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>أكاديمية بوسطة — تحدي مديري الحسابات</title>
-  <style>
-    :root {
-      --bg: #f3f4f6;
-      --card: #ffffff;
-      --ink: #111827;
-      --muted: #6b7280;
-      --red: #e11d2e;
-      --red-dark: #9f1220;
-      --soft: #fff1f2;
-      --border: #e5e7eb;
-      --ok: #15803d;
-      --ok-bg: #dcfce7;
-      --bad: #b91c1c;
-      --bad-bg: #fee2e2;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.65;
-    }
-
-    header {
-      background: #111827;
-      color: #fff;
-      padding: 14px 24px;
-      border-bottom: 4px solid var(--red);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      position: sticky;
-      top: 0;
-      z-index: 40;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 18px;
-    }
-
-    .brand img {
-      height: 32px;
-      width: auto;
-      object-fit: contain;
-      background: #fff;
-      border-radius: 6px;
-      padding: 2px 6px;
-    }
-
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--red);
-      display: inline-block;
-    }
-
-    .topbar-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 14px;
-    }
-
-    .pill {
-      background: rgba(255, 255, 255, 0.12);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-
-    .btn {
-      border: none;
-      border-radius: 10px;
-      padding: 10px 18px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.15s ease;
-    }
-
-    .btn-primary { background: var(--red); color: #fff; }
-    .btn-primary:hover { background: var(--red-dark); }
-    .btn-secondary { background: #e5e7eb; color: #111827; }
-    .btn-secondary:hover { background: #d1d5db; }
-    .btn-light { background: #fff; color: #111827; }
-    .btn-sm { padding: 6px 12px; font-size: 13px; border-radius: 8px; }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-
-    .container {
-      max-width: 940px;
-      margin: 26px auto;
-      padding: 0 16px 56px;
-      display: grid;
-      gap: 20px;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
-    }
-
-    .card h2 {
-      margin: 0 0 14px;
-      font-size: 19px;
-      color: var(--red-dark);
-      border-bottom: 2px solid var(--soft);
-      padding-bottom: 8px;
-    }
-
-    .hidden { display: none !important; }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-    }
-
-    label {
-      display: block;
-      font-weight: 700;
-      margin-bottom: 6px;
-      font-size: 14px;
-    }
-
-    input, textarea {
-      width: 100%;
-      padding: 11px 13px;
-      border: 1px solid #d1d5db;
-      border-radius: 10px;
-      font-size: 15px;
-      font-family: inherit;
-      background: #fff;
-    }
-
-    textarea { min-height: 110px; resize: vertical; }
-
-    .q-item {
-      padding: 16px 0;
-      border-bottom: 1px dashed var(--border);
-    }
-
-    .q-item:last-child { border-bottom: none; }
-
-    .q-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      color: var(--muted);
-      font-size: 13px;
-      margin-bottom: 8px;
-      font-weight: 600;
-    }
-
-    .q-title {
-      font-size: 18px;
-      font-weight: 700;
-      margin: 0 0 12px;
-    }
-
-    .options { display: grid; gap: 8px; }
-
-    .option {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 14px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      cursor: pointer;
-      background: #fafafa;
-    }
-
-    .option:hover { background: var(--soft); border-color: #fecdd3; }
-    .option input { width: auto; margin: 0; }
-
-    .nav-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-top: 20px;
-      flex-wrap: wrap;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 14px;
-    }
-
-    .badge-ok { background: var(--ok-bg); color: var(--ok); }
-    .badge-bad { background: var(--bad-bg); color: var(--bad); }
-
-    .summary-boxes {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
-      margin: 16px 0;
-    }
-
-    .box {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      text-align: center;
-      background: #f9fafb;
-    }
-
-    .box .num { font-size: 24px; font-weight: 800; color: var(--red-dark); direction: ltr; }
-    .box .lbl { font-size: 13px; color: var(--muted); }
-
-    .fb {
-      margin-top: 8px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .fb-ok { background: var(--ok-bg); color: var(--ok); }
-    .fb-bad { background: var(--bad-bg); color: var(--bad); }
-
-    .model {
-      margin-top: 8px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      font-size: 13px;
-    }
-
-    .lock-banner { text-align: center; padding: 20px 10px; }
-    .lock-banner h2 { color: var(--red-dark); border: none; margin: 0 0 8px; }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 14px;
-      font-size: 14px;
-    }
-
-    th, td {
-      border-bottom: 1px solid var(--border);
-      padding: 10px 8px;
-      text-align: right;
-    }
-
-    th { background: #f9fafb; font-weight: 700; }
-
-    .err {
-      color: var(--bad);
-      background: var(--bad-bg);
-      padding: 10px 12px;
-      border-radius: 10px;
-      margin-top: 10px;
-      font-size: 14px;
-      font-weight: 600;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أكاديمية بوسطة — تحدي مديري الحسابات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#e30b17;--red-d:#a80710;--ink:#13262f;--mute:#5b6b73;--line:#d8e0e4;--bg:#edf1f3;--paper:#fff;--ok:#0b7a53;--ok-bg:#e2f5ec;--bad:#b3121b;--bad-bg:#fdeaeb;--warn:#b86e00}
+*{box-sizing:border-box}
+body{margin:0;font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+h1,h2,h3,.num{font-family:Alexandria,"IBM Plex Sans Arabic",Tahoma,sans-serif;line-height:1.45;margin:0}
+.hidden{display:none!important}
+header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 20px;flex-wrap:wrap}
+header img{height:40px;display:block}
+.head-side{display:flex;align-items:center;gap:10px}
+#timer{font:800 20px Alexandria,sans-serif;direction:ltr;background:var(--ink);color:#fff;border-radius:8px;padding:2px 14px;font-variant-numeric:tabular-nums}
+#timer.low{background:var(--red)}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #2b7de9;outline-offset:2px}
+.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:10px 20px;font-weight:700}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.btn.primary:hover{background:var(--red-d)}
+.btn:disabled{opacity:.45;cursor:default}
+.link{background:none;border:0;color:var(--mute);text-decoration:underline;font-size:14px}
+main{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+.panel{background:var(--paper);border-radius:18px;box-shadow:0 18px 45px -30px rgba(19,38,47,.55);padding:28px}
+.login{display:grid;grid-template-columns:1fr 1fr;padding:0;overflow:hidden}
+.hero{background:var(--red);color:#fff;padding:44px 36px;display:flex;flex-direction:column;justify-content:space-between;gap:36px}
+.hero h1{font-size:clamp(28px,4vw,42px);font-weight:800}
+.facts{display:flex;gap:28px;border-top:2px dashed rgba(255,255,255,.55);padding-top:18px}
+.facts b{display:block;font:800 28px Alexandria,sans-serif}
+.form{padding:44px 36px;display:grid;gap:16px;align-content:center}
+label.field{display:grid;gap:6px;font-weight:700;font-size:14px}
+input[type=email],input[type=text],input[type=password],textarea{width:100%;font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:11px 14px;background:#fbfcfd;color:var(--ink)}
+.msg{background:var(--bad-bg);color:var(--bad);border-radius:10px;padding:10px 14px;font-weight:700;margin-top:12px}
+.quiz{display:grid;grid-template-columns:270px 1fr;gap:20px;align-items:start}
+.route{padding:20px;position:sticky;top:76px}
+.route h3{font-size:13px;color:var(--mute);margin:14px 0 8px}
+.stops{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.stop{aspect-ratio:1;border-radius:50%;border:1.5px dashed #a9b7be;background:none;color:var(--mute);font-size:13px;font-weight:700;padding:0;position:relative}
+.stop.done{background:var(--ink);border:1.5px solid var(--ink);color:#fff}
+.stop.cur{background:var(--red);border:1.5px solid var(--red);color:#fff;box-shadow:0 0 0 4px #fbd0d3}
+.stop.flag::after{content:"";position:absolute;top:-2px;left:-2px;width:11px;height:11px;border-radius:50%;background:#f4a300;border:2px solid #fff}
+.track{height:8px;background:var(--line);border-radius:9px;overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--red);transition:width .35s}
+.q-head{display:flex;justify-content:space-between;gap:10px;color:var(--mute);font-size:14px;font-weight:700}
+.cut{border-top:2px dashed var(--line);margin:18px -28px 22px}
+#qText{font-size:clamp(19px,2.6vw,24px);font-weight:600;margin-bottom:22px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;text-align:right;background:#fbfcfd;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--ink);transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--ink)}
+.opt kbd{flex:none;width:30px;height:30px;border-radius:8px;background:var(--bg);display:grid;place-items:center;font:700 14px Alexandria,sans-serif}
+.opt[aria-pressed=true]{border-color:var(--red);background:#fff5f5;font-weight:700}
+.opt[aria-pressed=true] kbd{background:var(--red);color:#fff}
+textarea{min-height:190px;resize:vertical}
+.count{font-size:13px;color:var(--mute);margin-top:4px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:26px;flex-wrap:wrap}
+.confirm{margin-top:16px;border:2px solid var(--ink);border-radius:12px;padding:16px}
+.wait{text-align:center;padding:64px 20px}
+.spin{width:54px;height:54px;border-radius:50%;border:5px solid var(--line);border-top-color:var(--red);margin:0 auto 20px;animation:s .8s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+.score-row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.big{font:800 76px/1.1 Alexandria,sans-serif}
+.big small{font-size:24px;color:var(--mute)}
+.stamp{font:800 34px Alexandria,sans-serif;border:5px double currentColor;border-radius:14px;padding:8px 30px;transform:rotate(-8deg);animation:hit .4s .5s both}
+.stamp.ok{color:var(--ok)}.stamp.bad{color:var(--bad)}
+@keyframes hit{from{opacity:0;transform:scale(2.2) rotate(-8deg)}}
+.bars{display:grid;gap:12px;margin:24px 0}
+.bar div{display:flex;justify-content:space-between;font-weight:700;font-size:14px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.filters .on{background:var(--ink);color:#fff}
+.item{border-top:1px solid var(--line);padding:16px 0}
+.item p{margin:6px 0 0}
+.tag{border-radius:10px;padding:8px 12px;margin-top:8px;font-size:14px}
+.tag.ok{background:var(--ok-bg);color:var(--ok)}.tag.bad{background:var(--bad-bg);color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:14px}
+th,td{border-bottom:1px solid var(--line);padding:10px;text-align:right}
+@media(max-width:800px){
+.login,.quiz{grid-template-columns:minmax(0,1fr)}
+.route{position:static;padding:14px}
+.stops{display:flex;overflow-x:auto;padding:5px}
+.stop{flex:0 0 34px}
+.route>*{min-width:0}
+#groups{display:flex;overflow-x:auto;gap:12px;padding-top:6px}
+.route h3{display:none}
+.stops{overflow:visible;flex:none}
+.hero,.form{padding:28px 22px}
+.panel{padding:20px}.login{padding:0}
+.cut{margin-inline:-20px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <img src="/bosta-logo.png" alt="بوسطة" onerror="this.style.display='none'" />
-      <span class="dot"></span>
-      <span>أكاديمية بوسطة</span>
+<header>
+  <img src="/bosta-logo.png" alt="بوسطة">
+  <div class="head-side">
+    <span id="timer" class="hidden">45:00</span>
+    <button class="link" id="adminToggle" type="button">لوحة المشرف</button>
+  </div>
+</header>
+<main>
+  <section id="login" class="panel login">
+    <div class="hero">
+      <h1>تحدي مديري الحسابات</h1>
+      <div class="facts"><div><b>36</b>سؤالاً</div><div><b>45</b>دقيقة</div><div><b>60</b>للنجاح من 100</div></div>
     </div>
-    <div class="topbar-meta">
-      <span class="pill" id="progressPill">المحلول: 0 / 36</span>
-      <span class="pill" id="timerPill">الوقت: 45:00</span>
-      <button class="btn btn-light btn-sm" id="toggleAdminBtn" type="button">لوحة المشرف</button>
+    <div class="form">
+      <label class="field">البريد الإلكتروني<input id="email" type="email" placeholder="name@bosta.co" autocomplete="email"></label>
+      <label class="field">المسمى الوظيفي / الدفعة<input id="role" type="text" value="Account Manager"></label>
+      <button class="btn primary" id="start" type="button">بدء الاختبار</button>
+      <div class="msg hidden" id="loginMsg"></div>
     </div>
-  </header>
+  </section>
 
-  <main class="container">
-    <section class="card hidden" id="lockedCard">
-      <div class="lock-banner">
-        <h2>تم تسجيل دخولك للاختبار مسبقاً</h2>
-        <p>لا يُسمح بإعادة الاختبار إلا بعد موافقة المشرف وفك القفل لهذا البريد الإلكتروني.</p>
-        <button class="btn btn-secondary" id="backToLoginBtn" type="button">العودة لشاشة الدخول</button>
-      </div>
-    </section>
-
-    <section class="card" id="loginCard">
-      <h1 style="margin-top:0;">اختبار تقييم مديري الحسابات (Account Managers)</h1>
-      <p style="color:var(--muted);">
-        أدخل بريدك الإلكتروني والمسمى الوظيفي لبدء الاختبار (36 سؤالاً من 100 درجة، حد النجاح <strong>60</strong>). ستظهر نتيجتك وتفاصيل التصحيح فوراً بعد التسليم.
-      </p>
-      <div class="grid-2">
-        <div>
-          <label for="emailInput">البريد الإلكتروني</label>
-          <input id="emailInput" type="email" placeholder="name@bosta.co" required />
-        </div>
-        <div>
-          <label for="roleInput">المسمى الوظيفي / الدفعة</label>
-          <input id="roleInput" type="text" value="Account Manager" />
-        </div>
-      </div>
-      <div class="nav-row">
-        <button class="btn btn-primary" id="startBtn" type="button">بدء الاختبار</button>
-      </div>
-      <div class="err hidden" id="loginError"></div>
-    </section>
-
-    <section class="card hidden" id="quizCard">
-      <div class="q-meta">
-        <span id="qCounter">السؤال 1 من 36</span>
-        <span id="qPts">درجتان</span>
-      </div>
-      <h2 class="q-title" id="qText" style="border:none;color:var(--ink);padding:0;"></h2>
+  <section id="quiz" class="quiz hidden">
+    <aside class="panel route">
+      <div id="progressText" style="font-weight:700;margin-bottom:6px"></div>
+      <div class="track"><i id="progressBar"></i></div>
+      <div id="groups"></div>
+    </aside>
+    <div class="panel">
+      <div class="q-head"><span id="qMeta"></span><span id="qPts"></span></div>
+      <div class="cut"></div>
+      <h2 id="qText"></h2>
       <div id="qBody"></div>
-      <div class="nav-row">
-        <button class="btn btn-secondary" id="prevBtn" type="button">السابق</button>
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button class="btn btn-secondary" id="nextBtn" type="button">التالي</button>
-          <button class="btn btn-primary" id="submitBtn" type="button">تسليم الاختبار</button>
-        </div>
+      <div class="nav">
+        <button class="btn" id="prev" type="button">السابق</button>
+        <button class="link" id="flag" type="button"></button>
+        <span style="display:flex;gap:10px"><button class="btn" id="next" type="button">التالي</button><button class="btn primary" id="submit" type="button">تسليم الاختبار</button></span>
       </div>
-      <div class="err hidden" id="quizError"></div>
-    </section>
-
-    <section class="card hidden" id="resultCard">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-        <h2 style="margin:0;border:none;">نتيجة الاختبار الفورية</h2>
-        <span class="badge" id="resultBadge">---</span>
+      <div class="confirm hidden" id="confirm">
+        <p id="confirmText" style="margin-top:0"></p>
+        <button class="btn primary" id="yes" type="button">سلّم الآن</button>
+        <button class="btn" id="no" type="button">ارجع للأسئلة</button>
       </div>
-      <p id="resultMeta" style="color:var(--muted); margin:6px 0 0;"></p>
+      <div class="msg hidden" id="quizMsg"></div>
+    </div>
+  </section>
 
-      <div class="summary-boxes">
-        <div class="box"><div class="num" id="mcqOut">0 / 40</div><div class="lbl">اختيار من متعدد</div></div>
-        <div class="box"><div class="num" id="tfOut">0 / 20</div><div class="lbl">صح وخطأ</div></div>
-        <div class="box"><div class="num" id="openOut">0 / 40</div><div class="lbl">مقالي وحالات عملية</div></div>
-        <div class="box"><div class="num" id="totalOut">0 / 100</div><div class="lbl">الإجمالي</div></div>
-      </div>
+  <section id="wait" class="panel wait hidden" role="status"><div class="spin"></div><h2>جاري تصحيح إجاباتك</h2><p>قد يستغرق حتى دقيقة. لا تغلق الصفحة.</p></section>
+  <section id="result" class="panel hidden"></section>
 
-      <div style="margin-bottom:12px;">
-        <button class="btn btn-secondary btn-sm" id="toggleModelsBtn" type="button">إظهار / إخفاء الإجابات النموذجية</button>
-      </div>
-      <div id="feedbackList"></div>
-    </section>
+  <section id="admin" class="panel hidden" style="margin-top:20px">
+    <h2>النتائج وإدارة الإعادة</h2>
+    <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+      <input id="pin" type="password" placeholder="رمز المشرف" style="max-width:260px">
+      <button class="btn primary" id="load" type="button">عرض النتائج</button>
+    </div>
+    <div class="msg hidden" id="adminMsg"></div>
+    <div style="overflow-x:auto"><table><thead><tr><th>البريد</th><th>الوظيفة</th><th>الدرجة</th><th>الحالة</th><th>الإعادة</th><th>إجراء</th></tr></thead><tbody id="rows"></tbody></table></div>
+  </section>
+</main>
+<script>
+const SECONDS = 45 * 60, DRAFT = "bosta-am-draft";
+const SECTIONS = [["mcq","اختيار من متعدد"],["tf","صح أو خطأ"],["essay","أسئلة مقالية"],["case","حالات عملية"]];
+const $ = (id) => document.getElementById(id);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const show = (id, on = true) => $(id).classList.toggle("hidden", !on);
+const say = (id, text) => { $(id).textContent = text || ""; show(id, !!text); };
+const sectionOf = (q) => q.type === "open" ? q.kind : q.type;
+const has = (k) => String(S.answers[k] ?? "").trim() !== "";
 
-    <section class="card hidden" id="adminCard">
-      <h2 style="margin-top:0;">لوحة المشرف — النتائج وإدارة الإعادة</h2>
-      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-        <input id="adminPinInput" type="password" placeholder="أدخل رمز المشرف (ADMIN_PIN)" style="max-width:280px;" />
-        <button class="btn btn-primary" id="loadResultsBtn" type="button">عرض النتائج</button>
-      </div>
-      <div class="err hidden" id="adminError"></div>
-      <div style="overflow-x:auto;">
-        <table>
-          <thead>
-            <tr>
-              <th>البريد</th>
-              <th>الوظيفة</th>
-              <th>الدرجة</th>
-              <th>الحالة</th>
-              <th>الإعادة</th>
-              <th>إجراء</th>
-            </tr>
-          </thead>
-          <tbody id="adminTableBody"></tbody>
-        </table>
-      </div>
-    </section>
-  </main>
+let Q = [], S = null, tick = null, busy = false;
 
-  <script>
-    const PASS_SCORE = 60;
-    const TOTAL_SECONDS = 45 * 60;
+function save() { try { localStorage.setItem(DRAFT, JSON.stringify(S)); } catch {} }
+function draft() { try { return JSON.parse(localStorage.getItem(DRAFT)); } catch { return null; } }
 
-    const MCQ = [
-      { id:1, q:"الفرق الأساسي بين الأكونت مانجر والسيلز هو:", opts:["السيلز يتابع المرتجعات","السيلز يركز على الجذب قبل التعاقد والأكونت مانجر على الاحتفاظ والتنمية بعد التعاقد","السيلز يغلق التذاكر","لا يوجد فرق"], ans:1, pts:2 },
-      { id:2, q:"أسلوب الأكونت مانجر مقارنة بالدعم هو:", opts:["رد فعل فقط","شراكة ومبادرة مستمرة","تواصل مع المندوبين فقط","إدارة المخازن"], ans:1, pts:2 },
-      { id:3, q:"القاعدة الذهبية في Hub وAssigned Hub:", opts:["دائماً نفس الفرع","ليس شرطاً تطابقهما ويجب مراجعة العنوان بدقة","تغيير الفرع تلقائياً","تجاهل العنوان"], ans:1, pts:2 },
-      { id:4, q:"عند فحص Order History / Scans الأصح هو:", opts:["قراءة آخر Scan فقط","مراجعة الخريطة الزمنية الكاملة","سؤال المندوب شفهياً فقط","إغلاق التذكرة فوراً"], ans:1, pts:2 },
-      { id:5, q:"عند رفض العميل (Customer Refusal) نبدأ بـ:", opts:["تصديق الإدخال فوراً","مراجعة بيانات التحقق وقنوات التواصل","طلب تعويض فوراً","إلغاء الأوردر"], ans:1, pts:2 },
-      { id:6, q:"في Call Logs الأهم للرد على ادعاء عدم التواصل:", opts:["عدد الرنات فقط","مدة المكالمة وحالتها للتأكد من تواصل فعلي","اسم الفرع","تاريخ الإنشاء"], ans:1, pts:2 },
-      { id:7, q:"الفرق بين Item Value وCOD:", opts:["لا فرق","Item Value قيمة المنتج للتأمين وCOD مبلغ التحصيل عند الاستلام","COD سعر الشحن","Item Value ضريبة"], ans:1, pts:2 },
-      { id:8, q:"النقل بين مراكز الفرز وفروع المحافظات هو:", opts:["First Mile","Middle Mile","Last Mile","Merchant"], ans:1, pts:2 },
-      { id:9, q:"تنبيه Dropped DSR في Smileys يُعد:", opts:["حكماً نهائياً","نقطة بداية للتحليل ومراجعة العينة","إيقافاً تلقائياً","فاتورة"], ans:1, pts:2 },
-      { id:10, q:"الفرق بين First response due وE2E SLA Date:", opts:["متطابقان","الأول أقصى موعد لأول رد والثاني موعد التسليم الملتزم به","كلاهما للمرتجع","يحدده التاجر"], ans:1, pts:2 },
-      { id:11, q:"في «شحنة خرجت بدون محاولة» نبدأ في Bosta Admin بـ:", opts:["مراجعة الحالة والمحاولات في البحث / OFD","تعديل السعر","إغلاق التذكرة","جرد شهري"], ans:0, pts:2 },
-      { id:12, q:"تسعير EGY-2A للتسليم من الباب للباب في القاهرة والجيزة (قبل الضريبة):", opts:["71 جنيه","82 جنيه","89 جنيه","95 جنيه"], ans:1, pts:2 },
-      { id:13, q:"رسوم COD الإضافية تطبق على المبالغ التي تتجاوز:", opts:["1,000 جنيه","2,000 جنيه","5,000 جنيه","30,000 جنيه"], ans:1, pts:2 },
-      { id:14, q:"تكلفة Allow-to-open في جميع المناطق:", opts:["5 جنيه","7 جنيه","13 جنيه","20 جنيه"], ans:1, pts:2 },
-      { id:15, q:"الحد الأقصى للتحصيل (COD) للشحنة الواحدة:", opts:["15,000","25,000","30,000","50,000"], ans:2, pts:2 },
-      { id:16, q:"بدون تأمين، أقصى تعويض عن الفقد أو التلف:", opts:["5,000","7,000","15,000","25,000"], ans:1, pts:2 },
-      { id:17, q:"من الشهر الثاني، لو DSR ≤ 65% تعدّل المحاولات إلى:", opts:["1","2","3","4"], ans:1, pts:2 },
-      { id:18, q:"طلبات الفولفيلمنت المسجلة قبل 5:00 مساءً:", opts:["تُشحن في نفس اليوم","بعد 48 ساعة","تُرحّل للجرد","تُرفض"], ans:0, pts:2 },
-      { id:19, q:"أكبر فخ يضيع وقت الأكونت مانجر:", opts:["التوثيق","الغرق في مشكلة واحدة وتجاهل باقي المحفظة","المراجعة الصباحية","المبادرة"], ans:1, pts:2 },
-      { id:20, q:"التوازن الصحيح في عقلية الأكونت مانجر:", opts:["محامي للعميل ضد الشركة","موظف أعذار","شفافية وبديل عملي دون تحيز أعمى أو أعذار","تجاهل الشكاوى"], ans:2, pts:2 }
-    ];
+async function api(url, options) {
+  const r = await fetch(url, options);
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.error || "تعذر الاتصال بالسيرفر، حاول مرة أخرى.");
+  return data;
+}
 
-    const TF = [
-      { id:1, q:"أسعار EGY-2A تشمل 14% ضريبة القيمة المضافة.", ans:false, pts:2 },
-      { id:2, q:"مقارنة الفترات في Smileys تتطلب تساوي وتغطية الأيام الفعلية.", ans:true, pts:2 },
-      { id:3, q:"تحذير Low DSR يعني تلقائياً خطأ العميل في الأوردر الحالي.", ans:false, pts:2 },
-      { id:4, q:"في المرتجع لا نحتاج مراجعة Proof of Return إذا ظهرت آخر Scan.", ans:false, pts:2 },
-      { id:5, q:"تأكيد نطاق العرض في Freshdesk ضروري قبل نفي وجود تذكرة.", ans:true, pts:2 },
-      { id:6, q:"أكثر من فلاير يتطلب White Bag ويُحتسب كشحنة منفصلة.", ans:true, pts:2 },
-      { id:7, q:"الجرد الشامل Wall-to-Wall يتم أسبوعياً.", ans:false, pts:2 },
-      { id:8, q:"الحسابات الصغيرة لا تحتاج متابعة استباقية أو اقتراحات نمو.", ans:false, pts:2 },
-      { id:9, q:"توثيق الاتفاقات يمنع فخ الوعود العائمة.", ans:true, pts:2 },
-      { id:10, q:"قول «هسأل وأرجعلك» يضعف الاحترام المهني.", ans:false, pts:2 }
-    ];
+async function start() {
+  const email = $("email").value.trim().toLowerCase();
+  if (!email.includes("@")) return say("loginMsg", "اكتب بريداً إلكترونياً صحيحاً.");
+  say("loginMsg"); $("start").disabled = true;
+  try {
+    const status = await api(`/api/results?email=${encodeURIComponent(email)}`);
+    if (status.locked) return say("loginMsg", "تم تسليم الاختبار لهذا البريد من قبل. اطلب من المشرف فك القفل.");
+    Q = (await api("/api/quiz")).questions;
+    const old = draft();
+    S = old && old.email === email ? old
+      : { email, role: $("role").value.trim() || "Account Manager", i: 0, answers: {}, flags: {}, end: Date.now() + SECONDS * 1000 };
+    save();
+    show("login", false); show("result", false); show("quiz"); show("timer");
+    buildRoute(); render();
+    tick = setInterval(clock, 1000); clock();
+  } catch (e) { say("loginMsg", e.message); }
+  finally { $("start").disabled = false; }
+}
 
-    const OPEN = [
-      { kind:"essay", id:1, pts:5, q:"اشرح أدوار الأكونت مانجر الأربعة وفرقها عن السيلز والدعم.", model:"بناء العلاقات، صوت العميل، مستشار نمو، وتنسيق التوقعات؛ يختلف عن السيلز (الجذب قبل التعاقد) والدعم (رد الفعل وإغلاق البلاغ)." },
-      { kind:"essay", id:2, pts:5, q:"وضح ربط Smileys وFreshdesk وBosta Admin عند تراجع حجم الشحنات المستلمة.", model:"مقارنة Created vs Picked up وDelivery State مع Pickup Requests في Smileys ثم مراجعة تذاكر الاستلام في Freshdesk وجدولة الاستلامات." },
-      { kind:"essay", id:3, pts:5, q:"اذكر 3 ركائز لنجاح الأكونت مانجر مع مثال عملي.", model:"العلاقات، إدارة الوقت، وإتقان البورتفوليو؛ مثال: روتين صباحي لـ Smileys ثم وقت محدد لـ Freshdesk لتجنب الغرق في مشكلة واحدة." },
-      { kind:"essay", id:4, pts:5, q:"متى وكيف تستخدم الزيارات الميدانية وفرص النمو (Underserved zones / VAS)؟", model:"الزيارات لتعزيز الثقة وفهم المخازن، وفرص النمو لتوسيع المناطق ضعيفة التمثيل واقتراح خدمات مثل Allow-to-open وFulfillment." },
-      { kind:"case", id:1, pts:10, q:"حالة 1: تاجر غاضب من رفض شحنة وتأخر تحصيل. اكتب خطواتك (احتواء، فحص الأنظمة، رد شفاف).", model:"احتواء بدون مقاطعة، فحص Scans وValidation وCall Logs وFreshdesk، ثم تحديث صادق بدون وعود عائمة." },
-      { kind:"case", id:2, pts:10, q:"حالة 2: محفظة مزدحمة وتاجر صغير يكثر الاتصال. كيف تقسّم وقتك وتقترح عليه نمواً؟", model:"ترتيب الأولويات بجدول واضح، تفهم قلق التاجر الصغير، متابعة موثقة، واقتراح خطوة نمو مناسبة." }
-    ];
+function clock() {
+  const left = Math.max(0, Math.round((S.end - Date.now()) / 1000));
+  $("timer").textContent = `${String(Math.floor(left / 60)).padStart(2,"0")}:${String(left % 60).padStart(2,"0")}`;
+  $("timer").classList.toggle("low", left <= 300);
+  if (!left) { clearInterval(tick); submit(); }
+}
 
-    const QUESTIONS = [
-      ...MCQ.map((item) => ({ ...item, key: `m_${item.id}`, type: "mcq", section: "اختيار من متعدد" })),
-      ...TF.map((item) => ({ ...item, key: `t_${item.id}`, type: "tf", section: "صح أو خطأ" })),
-      ...OPEN.map((item) => ({
-        ...item,
-        key: `o_${item.kind}_${item.id}`,
-        type: "open",
-        section: item.kind === "essay" ? "أسئلة مقالية" : "حالات عملية"
-      }))
-    ];
+function buildRoute() {
+  $("groups").innerHTML = SECTIONS.map(([id, name]) => `<h3>${name}</h3><div class="stops">${
+    Q.map((q, i) => sectionOf(q) === id ? `<button type="button" class="stop" data-i="${i}" aria-label="السؤال ${i+1}">${i+1}</button>` : "").join("")
+  }</div>`).join("");
+}
 
-    const state = {
-      email: "",
-      role: "Account Manager",
-      index: 0,
-      answers: {},
-      remaining: TOTAL_SECONDS,
-      timerId: null,
-      submitted: false
-    };
+function paintRoute() {
+  document.querySelectorAll(".stop").forEach((b) => {
+    const i = +b.dataset.i, k = Q[i].key;
+    b.className = `stop${has(k) ? " done" : ""}${S.flags[k] ? " flag" : ""}${i === S.i ? " cur" : ""}`;
+  });
+  const n = Q.filter((q) => has(q.key)).length;
+  $("progressText").textContent = `أجبت ${n} من ${Q.length}`;
+  $("progressBar").style.width = `${n / Q.length * 100}%`;
+}
 
-    const $ = (id) => document.getElementById(id);
+function render() {
+  const q = Q[S.i];
+  $("qMeta").textContent = `السؤال ${S.i + 1} من ${Q.length}`;
+  $("qPts").textContent = q.pts === 2 ? "درجتان" : `${q.pts} درجات`;
+  $("qText").textContent = q.q;
+  if (q.type === "open") {
+    $("qBody").innerHTML = `<textarea placeholder="اكتب إجابتك هنا" maxlength="3000" aria-label="إجابتك"></textarea><div class="count"></div>`;
+    const ta = $("qBody").querySelector("textarea"), count = $("qBody").querySelector(".count");
+    ta.value = S.answers[q.key] || "";
+    const words = () => count.textContent = `عدد الكلمات: ${ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0}`;
+    words();
+    ta.oninput = () => { S.answers[q.key] = ta.value; words(); paintRoute(); save(); };
+  } else {
+    const opts = q.type === "mcq" ? q.opts.map((t, i) => [t, i]) : [["صح", true], ["خطأ", false]];
+    $("qBody").innerHTML = `<div class="opts">${opts.map(([t, v], i) => `<button type="button" class="opt" aria-pressed="${S.answers[q.key] === v}"><kbd>${i+1}</kbd><span>${esc(t)}</span></button>`).join("")}</div>`;
+    $("qBody").querySelectorAll(".opt").forEach((b, i) => b.onclick = () => {
+      S.answers[q.key] = opts[i][1]; save(); paintRoute();
+      $("qBody").querySelectorAll(".opt").forEach((o) => o.setAttribute("aria-pressed", o === b));
+    });
+  }
+  $("prev").disabled = S.i === 0;
+  show("next", S.i < Q.length - 1);
+  $("flag").textContent = S.flags[q.key] ? "إلغاء علامة المراجعة" : "علّم للمراجعة";
+  paintRoute();
+}
 
-    function computePassed(total, sheetPassed) {
-      const numTotal = Number(total) || 0;
-      if (numTotal < PASS_SCORE) return false;
-      if (sheetPassed === undefined || sheetPassed === null || sheetPassed === "") return true;
-      return sheetPassed === true || sheetPassed === "Yes" || sheetPassed === "نعم";
-    }
+function go(i) { if (i >= 0 && i < Q.length) { S.i = i; save(); show("confirm", false); render(); } }
 
-    function formatTime(sec) {
-      const m = String(Math.floor(sec / 60)).padStart(2, "0");
-      const s = String(sec % 60).padStart(2, "0");
-      return `${m}:${s}`;
-    }
+function askSubmit() {
+  const missing = Q.filter((q) => !has(q.key)).length;
+  $("confirmText").textContent = missing ? `لسه ${missing} سؤال بدون إجابة. تسلّم رغم كده؟` : "أجبت على كل الأسئلة. تسلّم الاختبار؟";
+  show("confirm");
+}
 
-    function updateProgressPill() {
-      const answered = QUESTIONS.filter((q) => {
-        const v = state.answers[q.key];
-        if (q.type === "open") return typeof v === "string" && v.trim().length > 0;
-        return v !== undefined && v !== null;
-      }).length;
-      $("progressPill").textContent = `المحلول: ${answered} / ${QUESTIONS.length}`;
-    }
+async function submit() {
+  if (busy) return;
+  busy = true; clearInterval(tick);
+  show("confirm", false); say("quizMsg"); show("quiz", false); show("wait");
+  try {
+    const out = await api("/api/quiz", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: S.email, role: S.role, answers: S.answers }) });
+    try { localStorage.removeItem(DRAFT); } catch {}
+    show("wait", false); show("timer", false); renderResult(out);
+  } catch (e) {
+    // الإجابات محفوظة، ويمكن إعادة التسليم
+    show("wait", false); show("quiz"); say("quizMsg", e.message);
+    if (S.end > Date.now()) tick = setInterval(clock, 1000);
+  } finally { busy = false; }
+}
 
-    function renderQuestion() {
-      const q = QUESTIONS[state.index];
-      $("qCounter").textContent = `${q.section} — السؤال ${state.index + 1} من ${QUESTIONS.length}`;
-      $("qPts").textContent = `${q.pts} ${q.pts === 2 ? "درجتان" : "درجات"}`;
-      $("qText").textContent = `${q.id}. ${q.q}`;
-
-      const body = $("qBody");
-      body.innerHTML = "";
-
-      if (q.type === "mcq") {
-        const wrap = document.createElement("div");
-        wrap.className = "options";
-        q.opts.forEach((opt, i) => {
-          const lbl = document.createElement("label");
-          lbl.className = "option";
-          const inp = document.createElement("input");
-          inp.type = "radio";
-          inp.name = q.key;
-          inp.value = String(i);
-          inp.checked = Number(state.answers[q.key]) === i;
-          const saveChoice = () => {
-            state.answers[q.key] = i;
-            updateProgressPill();
-          };
-          inp.addEventListener("change", saveChoice);
-          lbl.addEventListener("click", saveChoice);
-          lbl.append(inp, document.createTextNode(opt));
-          wrap.appendChild(lbl);
-        });
-        body.appendChild(wrap);
-      } else if (q.type === "tf") {
-        const wrap = document.createElement("div");
-        wrap.className = "options";
-        [
-          { label: "صح", val: true },
-          { label: "خطأ", val: false }
-        ].forEach((item) => {
-          const lbl = document.createElement("label");
-          lbl.className = "option";
-          const inp = document.createElement("input");
-          inp.type = "radio";
-          inp.name = q.key;
-          inp.value = String(item.val);
-          inp.checked = state.answers[q.key] === item.val;
-          const saveChoice = () => {
-            state.answers[q.key] = item.val;
-            updateProgressPill();
-          };
-          inp.addEventListener("change", saveChoice);
-          lbl.addEventListener("click", saveChoice);
-          lbl.append(inp, document.createTextNode(item.label));
-          wrap.appendChild(lbl);
-        });
-        body.appendChild(wrap);
-      } else {
-        const ta = document.createElement("textarea");
-        ta.placeholder = "اكتب إجابتك العملية هنا...";
-        ta.value = state.answers[q.key] || "";
-        ta.addEventListener("input", () => {
-          state.answers[q.key] = ta.value;
-          updateProgressPill();
-        });
-        body.appendChild(ta);
-      }
-
-      $("prevBtn").disabled = state.index === 0;
-      $("nextBtn").classList.toggle("hidden", state.index === QUESTIONS.length - 1);
-      $("submitBtn").classList.toggle("hidden", state.index !== QUESTIONS.length - 1);
-      updateProgressPill();
-    }
-
-    function startTimer() {
-      clearInterval(state.timerId);
-      $("timerPill").textContent = `الوقت: ${formatTime(state.remaining)}`;
-      state.timerId = setInterval(() => {
-        state.remaining -= 1;
-        $("timerPill").textContent = `الوقت: ${formatTime(Math.max(0, state.remaining))}`;
-        if (state.remaining <= 0) {
-          clearInterval(state.timerId);
-          submitQuiz(true);
-        }
-      }, 1000);
-    }
-
-    async function startQuiz() {
-      $("loginError").classList.add("hidden");
-      const email = $("emailInput").value.trim().toLowerCase();
-      const role = $("roleInput").value.trim() || "Account Manager";
-      if (!email || !email.includes("@")) {
-        $("loginError").textContent = "يرجى إدخال بريد إلكتروني صحيح.";
-        $("loginError").classList.remove("hidden");
-        return;
-      }
-
-      $("startBtn").disabled = true;
-      try {
-        const res = await fetch(`/api/results?email=${encodeURIComponent(email)}`);
-        const data = await res.json();
-        if (data && data.locked) {
-          $("loginCard").classList.add("hidden");
-          $("lockedCard").classList.remove("hidden");
-          return;
-        }
-
-        state.email = email;
-        state.role = role;
-        state.index = 0;
-        state.answers = {};
-        state.remaining = TOTAL_SECONDS;
-        state.submitted = false;
-
-        $("loginCard").classList.add("hidden");
-        $("resultCard").classList.add("hidden");
-        $("quizCard").classList.remove("hidden");
-        renderQuestion();
-        startTimer();
-      } catch {
-        $("loginError").textContent = "تعذر التحقق من حالة الحساب، حاول مرة أخرى.";
-        $("loginError").classList.remove("hidden");
-      } finally {
-        $("startBtn").disabled = false;
-      }
-    }
-
-    async function gradeWithGroq(item, answer) {
-      try {
-        const res = await fetch("/api/grade", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            question: item.q,
-            modelAnswer: item.model,
-            traineeAnswer: answer,
-            maxPts: item.pts
-          })
-        });
-        if (!res.ok) return { score: 0, comment: `تعذر التصحيح التلقائي (HTTP ${res.status}).` };
-        const data = await res.json();
-        return {
-          score: Math.max(0, Math.min(item.pts, Number(data.score) || 0)),
-          comment: data.comment || "تم التقييم."
-        };
-      } catch {
-        return { score: 0, comment: "تعذر الاتصال بخدمة التصحيح." };
-      }
-    }
-
-    async function submitQuiz(auto = false) {
-      if (state.submitted) return;
-      state.submitted = true;
-      clearInterval(state.timerId);
-
-      $("submitBtn").disabled = true;
-      $("quizError").classList.add("hidden");
-      if (!auto) $("submitBtn").textContent = "جاري التصحيح...";
-
-      let mcqScore = 0;
-      let tfScore = 0;
-      let openScore = 0;
-      const feedbackItems = [];
-
-      for (const item of MCQ) {
-  const raw = state.answers[item.key];
-  const chosen = raw === undefined || raw === null ? undefined : Number(raw);
-  const ok = chosen === Number(item.ans);
-  if (ok) mcqScore += item.pts;
-  feedbackItems.push({
-    section: "اختيار من متعدد",
-    title: `${item.id}. ${item.q}`,
-    ok,
-    text: ok ? `صحيح ✓ (${item.pts}/${item.pts})` : `غير صحيح — الصحيح: ${item.opts[item.ans]} (0/${item.pts})`,
-    model: ""
+function renderResult(o) {
+  const bar = (name, v, max) => `<div class="bar"><div><span>${name}</span><span>${v} / ${max}</span></div><div class="track"><i data-w="${v / max * 100}"></i></div></div>`;
+  $("result").innerHTML = `
+    <div class="score-row">
+      <div><h2>نتيجتك</h2><div class="big"><span id="total">0</span><small> / 100</small></div></div>
+      <div class="stamp ${o.passed ? "ok" : "bad"}">${o.passed ? "ناجح" : "لم تنجح"}</div>
+    </div>
+    ${o.saved ? "" : `<div class="msg">نتيجتك لم تُحفظ في الشيت. صوّر الشاشة وأرسلها للمشرف.</div>`}
+    <div class="bars">${bar("اختيار من متعدد", o.mcq, 40)}${bar("صح وخطأ", o.tf, 20)}${bar("مقالي وحالات عملية", o.open, 40)}</div>
+    <div class="filters"><button type="button" class="btn on" data-f="all">كل الأسئلة</button><button type="button" class="btn" data-f="bad">اللي محتاج مراجعة</button></div>
+    ${Q.map((q, i) => {
+      const r = o.results[q.key], good = r.score >= q.pts * .6, a = S.answers[q.key];
+      const mine = !has(q.key) ? "لم تجب" : q.type === "mcq" ? q.opts[a] : q.type === "tf" ? (a ? "صح" : "خطأ") : a;
+      return `<div class="item" data-good="${r.score === q.pts}"><b>${i+1}. ${esc(q.q)}</b><p>إجابتك: ${esc(mine)}</p>
+        <div class="tag ${good ? "ok" : "bad"}">${r.score} / ${q.pts} — ${esc(q.type === "open" ? r.comment : r.score ? "إجابة صحيحة" : "الصحيح: " + r.correct)}</div>
+        ${r.model ? `<details><summary>الإجابة النموذجية</summary><p>${esc(r.model)}</p></details>` : ""}</div>`;
+    }).join("")}`;
+  show("result"); scrollTo(0, 0);
+  requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll("#result [data-w]").forEach((e) => e.style.width = e.dataset.w + "%")));
+  const t0 = performance.now();
+  (function count(t) { const p = Math.max(0, Math.min(1, (t - t0) / 900)); $("total").textContent = p === 1 ? o.total : Math.floor(o.total * p); if (p < 1) requestAnimationFrame(count); })(t0);
+  $("result").querySelectorAll("[data-f]").forEach((b) => b.onclick = () => {
+    $("result").querySelectorAll("[data-f]").forEach((x) => x.classList.toggle("on", x === b));
+    $("result").querySelectorAll(".item").forEach((it) => it.classList.toggle("hidden", b.dataset.f === "bad" && it.dataset.good === "true"));
   });
 }
 
-for (const item of TF) {
-  const raw = state.answers[item.key];
-  const chosen = raw === "true" ? true : raw === "false" ? false : raw;
-  const ok = chosen === Boolean(item.ans);
-  if (ok) tfScore += item.pts;
-  feedbackItems.push({
-    section: "صح أو خطأ",
-    title: `${item.id}. ${item.q}`,
-    ok,
-    text: ok ? `صحيح ✓ (${item.pts}/${item.pts})` : `غير صحيح — الإجابة: ${item.ans ? "صح" : "خطأ"} (0/${item.pts})`,
-    model: ""
-  });
+async function loadAdmin() {
+  say("adminMsg");
+  try {
+    const data = await api("/api/results", { headers: { "x-admin-pin": $("pin").value.trim() } });
+    $("rows").innerHTML = (data.records || []).map((r) => {
+      const ok = Number(r.total) >= 60;
+      return `<tr><td>${esc(r.email)}</td><td>${esc(r.role || "-")}</td><td>${esc(r.total)}/100</td><td>${ok ? "ناجح" : "راسب"}</td><td>${r.locked ? "مقفول" : "مفتوح"}</td><td><button type="button" class="btn" data-email="${esc(r.email)}">فك القفل</button></td></tr>`;
+    }).join("");
+  } catch (e) { say("adminMsg", e.message === "Unauthorized" ? "رمز المشرف غير صحيح." : e.message); }
 }
 
-      for (const item of OPEN) {
-        const ans = (state.answers[item.key] || "").trim();
-        const r = await gradeWithGroq(item, ans);
-        openScore += r.score;
-        feedbackItems.push({
-          section: item.kind === "essay" ? "مقالي" : "حالة عملية",
-          title: `${item.id}. ${item.q}`,
-          ok: r.score >= item.pts * 0.6,
-          text: `الدرجة: ${r.score} / ${item.pts} — ${r.comment}`,
-          model: item.model
-        });
-      }
-
-      const total = mcqScore + tfScore + openScore;
-      const passed = total >= PASS_SCORE;
-
-      try {
-        await fetch("/api/results", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            email: state.email,
-            role: state.role,
-            mcqScore,
-            tfScore,
-            openScore,
-            total,
-            passed
-          })
-        });
-      } catch {
-        $("quizError").textContent = "تم التصحيح محلياً ولكن حدث خطأ أثناء حفظ النتيجة.";
-        $("quizError").classList.remove("hidden");
-      }
-
-      $("quizCard").classList.add("hidden");
-      $("resultCard").classList.remove("hidden");
-
-      $("resultBadge").textContent = passed ? "ناجح" : "راسب";
-      $("resultBadge").className = `badge ${passed ? "badge-ok" : "badge-bad"}`;
-      $("resultMeta").textContent = `البريد: ${state.email} — الوظيفة: ${state.role} — حد النجاح: ${PASS_SCORE}/100`;
-
-      $("mcqOut").textContent = `${mcqScore} / 40`;
-      $("tfOut").textContent = `${tfScore} / 20`;
-      $("openOut").textContent = `${openScore} / 40`;
-      $("totalOut").textContent = `${total} / 100`;
-
-      $("feedbackList").innerHTML = feedbackItems.map((it) => `
-        <div class="q-item">
-          <div style="font-weight:700;">[${it.section}] ${it.title}</div>
-          <div class="fb ${it.ok ? "fb-ok" : "fb-bad"}">${it.text}</div>
-          ${it.model ? `<div class="model hidden"><strong>الإجابة النموذجية:</strong> ${it.model}</div>` : ""}
-        </div>
-      `).join("");
-    }
-
-    async function loadAdminResults() {
-      $("adminError").classList.add("hidden");
-      const pin = $("adminPinInput").value.trim();
-      if (!pin) {
-        $("adminError").textContent = "أدخل رمز المشرف أولاً.";
-        $("adminError").classList.remove("hidden");
-        return;
-      }
-
-      try {
-        const res = await fetch(`/api/results?adminPin=${encodeURIComponent(pin)}`);
-        if (!res.ok) {
-          $("adminError").textContent = "رمز المشرف غير صحيح.";
-          $("adminError").classList.remove("hidden");
-          return;
-        }
-        const data = await res.json();
-        const records = data.records || [];
-        $("adminTableBody").innerHTML = records.map((r) => {
-          const isPassed = computePassed(r.total, r.passed);
-          const statusLabel = isPassed ? "ناجح" : "راسب";
-          const statusClass = isPassed ? "badge-ok" : "badge-bad";
-          const lockLabel = r.locked ? "مقفول" : "مفتوح";
-          return `
-            <tr>
-              <td>${r.email}</td>
-              <td>${r.role || "-"}</td>
-              <td>${r.total}/100</td>
-              <td><span class="badge ${statusClass}">${statusLabel}</span></td>
-              <td>${lockLabel}</td>
-              <td>
-                <button class="btn btn-secondary btn-sm" onclick="unlockEmail('${String(r.email).replace(/'/g, "")}')">فك القفل</button>
-              </td>
-            </tr>
-          `;
-        }).join("");
-      } catch {
-        $("adminError").textContent = "تعذر تحميل النتائج.";
-        $("adminError").classList.remove("hidden");
-      }
-    }
-
-    window.unlockEmail = async function (email) {
-      const pin = $("adminPinInput").value.trim();
-      if (!pin) return;
-      const res = await fetch("/api/results", {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ adminPin: pin, email })
-      });
-      if (res.ok) loadAdminResults();
-    };
-
-    $("startBtn").addEventListener("click", startQuiz);
-    $("prevBtn").addEventListener("click", () => {
-      if (state.index > 0) { state.index -= 1; renderQuestion(); }
-    });
-    $("nextBtn").addEventListener("click", () => {
-      if (state.index < QUESTIONS.length - 1) { state.index += 1; renderQuestion(); }
-    });
-    $("submitBtn").addEventListener("click", () => submitQuiz(false));
-    $("backToLoginBtn").addEventListener("click", () => {
-      $("lockedCard").classList.add("hidden");
-      $("loginCard").classList.remove("hidden");
-    });
-    $("toggleAdminBtn").addEventListener("click", () => {
-      $("adminCard").classList.toggle("hidden");
-    });
-    $("toggleModelsBtn").addEventListener("click", () => {
-      document.querySelectorAll("#feedbackList .model").forEach((el) => el.classList.toggle("hidden"));
-    });
-    $("loadResultsBtn").addEventListener("click", loadAdminResults);
-  </script>
+$("rows").onclick = async (e) => {
+  const email = e.target.dataset.email;
+  if (!email) return;
+  try {
+    await api("/api/results", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ adminPin: $("pin").value.trim(), email }) });
+    loadAdmin();
+  } catch (err) { say("adminMsg", err.message); }
+};
+$("start").onclick = start;
+$("email").onkeydown = (e) => { if (e.key === "Enter") start(); };
+$("groups").onclick = (e) => { if (e.target.dataset.i) go(+e.target.dataset.i); };
+$("prev").onclick = () => go(S.i - 1);
+$("next").onclick = () => go(S.i + 1);
+$("flag").onclick = () => { const k = Q[S.i].key; S.flags[k] = !S.flags[k]; save(); render(); };
+$("submit").onclick = askSubmit;
+$("yes").onclick = submit;
+$("no").onclick = () => show("confirm", false);
+$("load").onclick = loadAdmin;
+$("adminToggle").onclick = () => $("admin").classList.toggle("hidden");
+document.addEventListener("keydown", (e) => {
+  if ($("quiz").classList.contains("hidden") || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  const b = $("qBody").querySelectorAll(".opt")[Number(e.key) - 1];
+  if (b) b.click();
+});
+</script>
 </body>
 </html>
