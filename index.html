@@ -642,36 +642,32 @@
       const feedbackItems = [];
 
       for (const item of MCQ) {
-        const checkedEl = document.querySelector(`input[name="${item.key}"]:checked`);
-        const chosen = checkedEl
-          ? Number(checkedEl.value)
-          : (state.answers[item.key] !== undefined ? Number(state.answers[item.key]) : undefined);
-        const ok = chosen === item.ans;
-        if (ok) mcqScore += item.pts;
-        feedbackItems.push({
-          section: "اختيار من متعدد",
-          title: `${item.id}. ${item.q}`,
-          ok,
-          text: ok ? `صحيح ✓ (${item.pts}/${item.pts})` : `غير صحيح — الصحيح: ${item.opts[item.ans]} (0/${item.pts})`,
-          model: ""
-        });
-      }
+  const raw = state.answers[item.key];
+  const chosen = raw === undefined || raw === null ? undefined : Number(raw);
+  const ok = chosen === Number(item.ans);
+  if (ok) mcqScore += item.pts;
+  feedbackItems.push({
+    section: "اختيار من متعدد",
+    title: `${item.id}. ${item.q}`,
+    ok,
+    text: ok ? `صحيح ✓ (${item.pts}/${item.pts})` : `غير صحيح — الصحيح: ${item.opts[item.ans]} (0/${item.pts})`,
+    model: ""
+  });
+}
 
-      for (const item of TF) {
-        const checkedEl = document.querySelector(`input[name="${item.key}"]:checked`);
-        const chosen = checkedEl
-          ? checkedEl.value === "true"
-          : state.answers[item.key];
-        const ok = chosen === item.ans;
-        if (ok) tfScore += item.pts;
-        feedbackItems.push({
-          section: "صح أو خطأ",
-          title: `${item.id}. ${item.q}`,
-          ok,
-          text: ok ? `صحيح ✓ (${item.pts}/${item.pts})` : `غير صحيح — الإجابة: ${item.ans ? "صح" : "خطأ"} (0/${item.pts})`,
-          model: ""
-        });
-      }
+for (const item of TF) {
+  const raw = state.answers[item.key];
+  const chosen = raw === "true" ? true : raw === "false" ? false : raw;
+  const ok = chosen === Boolean(item.ans);
+  if (ok) tfScore += item.pts;
+  feedbackItems.push({
+    section: "صح أو خطأ",
+    title: `${item.id}. ${item.q}`,
+    ok,
+    text: ok ? `صحيح ✓ (${item.pts}/${item.pts})` : `غير صحيح — الإجابة: ${item.ans ? "صح" : "خطأ"} (0/${item.pts})`,
+    model: ""
+  });
+}
 
       for (const item of OPEN) {
         const ans = (state.answers[item.key] || "").trim();
