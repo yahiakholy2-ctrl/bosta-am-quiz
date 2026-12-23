@@ -12,26 +12,15 @@ export default async function handler(req, res) {
       if (email) {
         const r = await fetch(`${webhookUrl}?email=${encodeURIComponent(email)}`);
         const data = await r.json();
-        return res.status(200).json(data);
+        return res.status(200).json({ locked: Boolean(data.locked) });
       }
 
-      const pin = req.query.adminPin || "";
+      const pin = req.headers["x-admin-pin"] || "";
       if (!adminPin || pin !== adminPin) {
         return res.status(401).json({ error: "Unauthorized" });
       }
 
       const r = await fetch(webhookUrl);
-      const data = await r.json();
-      return res.status(200).json(data);
-    }
-
-    if (req.method === "POST") {
-      const body = req.body || {};
-      const r = await fetch(webhookUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "submit", ...body })
-      });
       const data = await r.json();
       return res.status(200).json(data);
     }
