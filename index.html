@@ -499,11 +499,13 @@
           inp.type = "radio";
           inp.name = q.key;
           inp.value = String(i);
-          inp.checked = state.answers[q.key] === i;
-          inp.addEventListener("change", () => {
-            state.answers[q.key] = Number(inp.value);
+          inp.checked = Number(state.answers[q.key]) === i;
+          const saveChoice = () => {
+            state.answers[q.key] = i;
             updateProgressPill();
-          });
+          };
+          inp.addEventListener("change", saveChoice);
+          lbl.addEventListener("click", saveChoice);
           lbl.append(inp, document.createTextNode(opt));
           wrap.appendChild(lbl);
         });
@@ -522,10 +524,12 @@
           inp.name = q.key;
           inp.value = String(item.val);
           inp.checked = state.answers[q.key] === item.val;
-          inp.addEventListener("change", () => {
-            state.answers[q.key] = inp.value === "true";
+          const saveChoice = () => {
+            state.answers[q.key] = item.val;
             updateProgressPill();
-          });
+          };
+          inp.addEventListener("change", saveChoice);
+          lbl.addEventListener("click", saveChoice);
           lbl.append(inp, document.createTextNode(item.label));
           wrap.appendChild(lbl);
         });
@@ -639,7 +643,9 @@
 
       for (const item of MCQ) {
         const checkedEl = document.querySelector(`input[name="${item.key}"]:checked`);
-        const chosen = checkedEl ? Number(checkedEl.value) : state.answers[item.key];
+        const chosen = checkedEl
+          ? Number(checkedEl.value)
+          : (state.answers[item.key] !== undefined ? Number(state.answers[item.key]) : undefined);
         const ok = chosen === item.ans;
         if (ok) mcqScore += item.pts;
         feedbackItems.push({
@@ -653,7 +659,9 @@
 
       for (const item of TF) {
         const checkedEl = document.querySelector(`input[name="${item.key}"]:checked`);
-        const chosen = checkedEl ? checkedEl.value === "true" : state.answers[item.key];
+        const chosen = checkedEl
+          ? checkedEl.value === "true"
+          : state.answers[item.key];
         const ok = chosen === item.ans;
         if (ok) tfScore += item.pts;
         feedbackItems.push({
