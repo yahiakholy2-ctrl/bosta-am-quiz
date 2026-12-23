@@ -81,30 +81,19 @@ function handle_(b) {
   const get = () => s.getRange(row, 1, 1, 10).getValues()[0];
   const set = (col, v) => s.getRange(row, col).setValue(v);
 
-  if (b.action === "requestCode") {
+  if (b.action === "login") {
     if (row < 0) { s.appendRow([email]); row = find_(s, 0, email); }
-    if (now - Number(get()[4] || 0) < 60000) return { error: "انتظر دقيقة قبل طلب كود جديد." };
-    const code = String(Math.floor(100000 + Math.random() * 900000));
-    MailApp.sendEmail(email, "كود دخول اختبار أكاديمية بوسطة", "كود الدخول: " + code + "\nصالح لمدة 10 دقائق.");
-    s.getRange(row, 2, 1, 4).setValues([[hash_(code), now + 600000, 0, now]]);
-    return { ok: true };
-  }
-
-  if (row < 0) return { error: "اطلب كود الدخول أولاً.", auth: false };
-  const v = get();
-
-  if (b.action === "verifyCode") {
-    if (now > Number(v[2]) || Number(v[3]) >= 5) return { error: "الكود انتهى، اطلب كوداً جديداً." };
-    if (hash_(String(b.code).trim()) !== v[1]) { set(4, Number(v[3]) + 1); return { error: "الكود غير صحيح." }; }
-    // دخول جديد يلغي أي جهاز سابق
+    const v = get();
+    // دخول جديد يلغي أي جهاز سابق، والوقت محسوب من أول دخول
     const token = Utilities.getUuid();
     const start = Number(v[6]) || now;
-    s.getRange(row, 2, 1, 2).setValues([["", 0]]);
     s.getRange(row, 6, 1, 3).setValues([[hash_(token), start, v[7] || safe_(b.role)]]);
     return { token: token, state: v[8] || "", remaining: Math.max(0, start + DURATION_MS - now) };
   }
 
-  if (!b.token || hash_(b.token) !== v[5]) return { error: "انتهت الجلسة أو تم الدخول من جهاز آخر. ادخل بكود جديد.", auth: false };
+  if (row < 0) return { error: "سجل الدخول من الأول.", auth: false };
+  const v = get();
+  if (!b.token || hash_(b.token) !== v[5]) return { error: "انتهت الجلسة أو تم الدخول من جهاز آخر. سجل الدخول تاني.", auth: false };
   const end = Number(v[6]) + DURATION_MS;
   const grading = now - Number(v[9] || 0) < 90000;
 
@@ -141,8 +130,7 @@ function records_() {
   };
 }
 
-// شغّلها مرة واحدة من المحرر للموافقة على صلاحية إرسال الإيميل
+// شغّلها مرة واحدة من المحرر للموافقة على الصلاحيات وإنشاء الشيتات
 function authorize() {
-  MailApp.getRemainingDailyQuota();
   Object.keys(HEAD).forEach(sheet_);
 }
