@@ -1,46 +1,13 @@
+import { sheet, fail } from "./_sheet.js";
+
 export default async function handler(req, res) {
-  const webhookUrl = process.env.RESULTS_WEBHOOK_URL;
-  const adminPin = process.env.ADMIN_PIN;
-
-  if (!webhookUrl) {
-    return res.status(500).json({ error: "Webhook not configured" });
-  }
-
+  const pin = req.method === "GET" ? req.headers["x-admin-pin"] : req.body?.adminPin;
+  if (!process.env.ADMIN_PIN || pin !== process.env.ADMIN_PIN) return res.status(401).json({ error: "Unauthorized" });
   try {
-    if (req.method === "GET") {
-      const email = (req.query.email || "").trim().toLowerCase();
-      if (email) {
-        const r = await fetch(`${webhookUrl}?email=${encodeURIComponent(email)}`);
-        const data = await r.json();
-        return res.status(200).json({ locked: Boolean(data.locked) });
-      }
-
-      const pin = req.headers["x-admin-pin"] || "";
-      if (!adminPin || pin !== adminPin) {
-        return res.status(401).json({ error: "Unauthorized" });
-      }
-
-      const r = await fetch(webhookUrl);
-      const data = await r.json();
-      return res.status(200).json(data);
-    }
-
-    if (req.method === "PATCH") {
-      const body = req.body || {};
-      if (!adminPin || body.adminPin !== adminPin) {
-        return res.status(401).json({ error: "Unauthorized" });
-      }
-      const r = await fetch(webhookUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "unlock", email: body.email })
-      });
-      const data = await r.json();
-      return res.status(200).json(data);
-    }
-
+    if (req.method === "GET") return res.status(200).json(await sheet("records"));
+    if (req.method === "PATCH") return res.status(200).json(await sheet("unlock", { email: req.body.email }));
     return res.status(405).json({ error: "Method not allowed" });
   } catch (err) {
-    return res.status(500).json({ error: "Results service error" });
+    return fail(res, err);
   }
 }
