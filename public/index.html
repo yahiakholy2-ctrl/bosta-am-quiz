@@ -152,7 +152,7 @@
       background: #fff;
     }
 
-    textarea { min-height: 105px; resize: vertical; }
+    textarea { min-height: 110px; resize: vertical; }
 
     .q-item {
       padding: 16px 0;
@@ -228,7 +228,7 @@
       background: #f9fafb;
     }
 
-    .box .num { font-size: 24px; font-weight: 800; color: var(--red-dark); }
+    .box .num { font-size: 24px; font-weight: 800; color: var(--red-dark); direction: ltr; }
     .box .lbl { font-size: 13px; color: var(--muted); }
 
     .fb {
@@ -295,7 +295,6 @@
   </header>
 
   <main class="container">
-    <!-- شاشة القفل (تظهر فقط عند إعادة الدخول بإيميل مقفول) -->
     <section class="card hidden" id="lockedCard">
       <div class="lock-banner">
         <h2>تم تسجيل دخولك للاختبار مسبقاً</h2>
@@ -304,7 +303,6 @@
       </div>
     </section>
 
-    <!-- شاشة الدخول -->
     <section class="card" id="loginCard">
       <h1 style="margin-top:0;">اختبار تقييم مديري الحسابات (Account Managers)</h1>
       <p style="color:var(--muted);">
@@ -326,7 +324,6 @@
       <div class="err hidden" id="loginError"></div>
     </section>
 
-    <!-- شاشة الأسئلة (تنقل سؤال بسؤال مع الحفاظ على جميع الأقسام الـ 4) -->
     <section class="card hidden" id="quizCard">
       <div class="q-meta">
         <span id="qCounter">السؤال 1 من 36</span>
@@ -344,7 +341,6 @@
       <div class="err hidden" id="quizError"></div>
     </section>
 
-    <!-- شاشة النتيجة الفورية للمتدرب -->
     <section class="card hidden" id="resultCard">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
         <h2 style="margin:0;border:none;">نتيجة الاختبار الفورية</h2>
@@ -365,7 +361,6 @@
       <div id="feedbackList"></div>
     </section>
 
-    <!-- لوحة المشرف -->
     <section class="card hidden" id="adminCard">
       <h2 style="margin-top:0;">لوحة المشرف — النتائج وإدارة الإعادة</h2>
       <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
@@ -615,16 +610,14 @@
             maxPts: item.pts
           })
         });
-        if (!res.ok) throw new Error();
+        if (!res.ok) return { score: 0, comment: `تعذر التصحيح التلقائي (HTTP ${res.status}).` };
         const data = await res.json();
         return {
           score: Math.max(0, Math.min(item.pts, Number(data.score) || 0)),
           comment: data.comment || "تم التقييم."
         };
       } catch {
-        const trimmed = (answer || "").trim();
-        const score = trimmed.length > 40 ? Math.round(item.pts * 0.7) : (trimmed ? Math.round(item.pts * 0.4) : 0);
-        return { score, comment: "تقييم احتياطي محلي (تأكد من إعداد GROQ_API_KEY على Vercel للتقييم المباشر)." };
+        return { score: 0, comment: "تعذر الاتصال بخدمة التصحيح." };
       }
     }
 
