@@ -498,9 +498,10 @@
           const inp = document.createElement("input");
           inp.type = "radio";
           inp.name = q.key;
+          inp.value = String(i);
           inp.checked = state.answers[q.key] === i;
           inp.addEventListener("change", () => {
-            state.answers[q.key] = i;
+            state.answers[q.key] = Number(inp.value);
             updateProgressPill();
           });
           lbl.append(inp, document.createTextNode(opt));
@@ -519,9 +520,10 @@
           const inp = document.createElement("input");
           inp.type = "radio";
           inp.name = q.key;
+          inp.value = String(item.val);
           inp.checked = state.answers[q.key] === item.val;
           inp.addEventListener("change", () => {
-            state.answers[q.key] = item.val;
+            state.answers[q.key] = inp.value === "true";
             updateProgressPill();
           });
           lbl.append(inp, document.createTextNode(item.label));
@@ -636,7 +638,8 @@
       const feedbackItems = [];
 
       for (const item of MCQ) {
-        const chosen = state.answers[item.key];
+        const checkedEl = document.querySelector(`input[name="${item.key}"]:checked`);
+        const chosen = checkedEl ? Number(checkedEl.value) : state.answers[item.key];
         const ok = chosen === item.ans;
         if (ok) mcqScore += item.pts;
         feedbackItems.push({
@@ -649,7 +652,8 @@
       }
 
       for (const item of TF) {
-        const chosen = state.answers[item.key];
+        const checkedEl = document.querySelector(`input[name="${item.key}"]:checked`);
+        const chosen = checkedEl ? checkedEl.value === "true" : state.answers[item.key];
         const ok = chosen === item.ans;
         if (ok) tfScore += item.pts;
         feedbackItems.push({
